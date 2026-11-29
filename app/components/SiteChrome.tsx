@@ -79,7 +79,8 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
 
     <div className={menuOpen ? "mobile-menu open" : "mobile-menu"}>
       <div className="mobile-menu-kicker">Unica Automobili · Italia</div>
-      <div className="mobile-links"><Link href="/">Home</Link><Link href="/venere/"><small>01</small><img src={asset("/images/venere-wordmark.png")} alt="Venere" /></Link><Link href="/breadvan/"><small>02</small><img src={asset("/images/breadvan-wordmark.png")} alt="Breadvan" /></Link><Link href="/configuratore/">Configura Venere</Link><Link href="/chi-siamo/">Chi siamo</Link><Link href="/atelier/">Atelier</Link><Link href="/prova/">Prova</Link></div>
+      <Link className="mobile-prova-button" href="/prova/"><span>Pagina di prova</span><span aria-hidden="true">↗</span></Link>
+      <div className="mobile-links"><Link href="/">Home</Link><Link href="/venere/"><small>01</small><img src={asset("/images/venere-wordmark.png")} alt="Venere" /></Link><Link href="/breadvan/"><small>02</small><img src={asset("/images/breadvan-wordmark.png")} alt="Breadvan" /></Link><Link href="/configuratore/">Configura Venere</Link><Link href="/chi-siamo/">Chi siamo</Link><Link href="/atelier/">Atelier</Link></div>
       <a className="mobile-contact" href="mailto:unica.automobili@gmail.com">unica.automobili@gmail.com ↗</a>
     </div>
 
