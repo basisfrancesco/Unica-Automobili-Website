@@ -1,0 +1,42 @@
+.prova-page{background:#101b23;color:#eee9df;overflow:hidden}
+.prova-hero{position:relative;isolation:isolate;min-height:760px;height:100svh;display:flex;align-items:center;overflow:hidden}
+.prova-hero-image{position:absolute;inset:0;z-index:-3;background:#101b23}
+.prova-hero-image img{width:100%;height:100%;object-fit:contain;object-position:69% 50%;opacity:.83;transform:scale(1.08);animation:provaReveal 1.7s cubic-bezier(.22,1,.36,1) both}
+.prova-hero-gradient{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#101b23 3%,rgba(16,27,35,.9) 30%,rgba(16,27,35,.2) 75%),linear-gradient(0deg,#101b23 0%,transparent 42%)}
+.prova-content{width:100%;padding:145px clamp(24px,8vw,140px) 100px;position:relative;z-index:1}
+.prova-eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:#c5b499;display:flex;align-items:center;gap:14px}
+.prova-eyebrow span{width:30px;height:1px;background:#c5b499}
+.prova-index{display:block;margin:58px 0 22px;font-size:9px;letter-spacing:.2em;color:#969895}
+.prova-content h1{font:400 clamp(68px,8.4vw,138px)/.91 Georgia,serif;letter-spacing:-.065em;margin:0 0 34px}
+.prova-content h1 em,.prova-outro h2 em{color:#c9bba4}
+.prova-intro{max-width:440px;font-size:15px;line-height:1.9;color:#babbb7}
+.prova-actions{display:flex;align-items:center;gap:38px;flex-wrap:wrap;margin-top:46px}
+.prova-actions a{display:inline-flex;align-items:center;gap:30px;padding-bottom:13px;border-bottom:1px solid rgba(238,233,223,.45);text-transform:uppercase;letter-spacing:.18em;font-size:10px;transition:border-color .3s, gap .3s}
+.prova-actions a:hover{border-color:#fff;gap:39px}
+.prova-bottom-note{position:absolute;bottom:35px;left:clamp(24px,8vw,140px);font-size:9px;letter-spacing:.2em;color:#a29f99}
+.prova-side-note{position:absolute;right:28px;bottom:38px;font-size:9px;letter-spacing:.22em;color:#a29f99}
+.prova-outro{display:grid;grid-template-columns:1.5fr .7fr;align-items:end;gap:12vw;padding:130px clamp(24px,8vw,140px);background:#eae6de;color:#222522}
+.prova-outro .prova-eyebrow{color:#87725c}
+.prova-outro h2{font:400 clamp(44px,5.6vw,88px)/1 Georgia,serif;letter-spacing:-.055em;margin:32px 0 0}
+.prova-outro h2 em{color:#89745b}
+.prova-outro>p{max-width:350px;font-size:15px;line-height:1.85;color:#64665f}
+@keyframes provaReveal{from{opacity:0;transform:scale(1.15) translateY(15px)}to{opacity:.83;transform:scale(1.08)}}
+@media(max-width:760px){
+ .prova-hero{min-height:650px;height:100svh;max-height:930px;align-items:flex-end}
+ .prova-hero-image img{object-position:50% 30%;opacity:.75}
+ .prova-hero-gradient{background:linear-gradient(0deg,#101b23 8%,rgba(16,27,35,.9) 35%,rgba(16,27,35,.15) 88%)}
+ .prova-content{padding:100px 24px 105px}
+ .prova-index{margin-top:34px}
+ .prova-content h1{font-size:clamp(56px,14vw,83px)}
+ .prova-intro{font-size:14px;max-width:370px}
+ .prova-actions{margin-top:32px;gap:22px}
+ .prova-actions a{min-height:44px}
+ .prova-bottom-note{bottom:24px;left:24px}
+ .prova-side-note{display:none}
+ .prova-outro{grid-template-columns:1fr;gap:32px;padding:90px 24px}
+ .prova-outro h2{font-size:clamp(43px,11vw,60px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .prova-hero-image img{animation:none;transform:none}
+ .prova-actions a{transition:none}
+}
