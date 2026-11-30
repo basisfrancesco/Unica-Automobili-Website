@@ -1,30 +1,38 @@
 "use client";
 
 import { useRef, useState, type PointerEvent } from "react";
-import VenereRender from "./VenereRender";
 import { renderColours, renderViews, selectedOverlays } from "../lib/venere-renders";
 import { asset } from "../lib/assets";
 
 const side = renderViews.find(view => view.id === "side")!;
 const silver = renderColours.find(colour => colour.slug === "argento") ?? renderColours[0];
+const overlays = selectedOverlays({}, "side");
 
 /**
- * Calibrated against the two actual source images (no distortion).
- * Original GranTurismo photo: 1920 × 1073 pixels.
- * Wheel centres approximately (400, 820) and (1450, 820).
- * Venere configurator render: 2200 × 654 pixels.
- * Wheel centres approximately (440, 450) and (1786, 450).
- *
- * The SVG viewBox is 1000 × 297.2044; Venere wheels therefore land at
- * x≈200 / x≈812, y≈205. Match both original wheels to those anchors using
- * a uniform image scale of ~0.583 (1120 / 1920 = 626 / 1073).
- * The actual differences in the silhouette and wheel diameter remain visible.
+ * Shared visual coordinates for both silhouettes.
+ * The view is taller than the configurator image, adding vertical breathing
+ * room above the GT coupé roof without changing axle alignment or car scale.
+ * Venere wheels: x ≈ 200, 812; GT wheels match these coordinates.
+ */
+const camera = {
+  framing: "0 -85 1000 382.2044",
+  topOffset: 85,
+  height: 382.2044,
+};
+
+/**
+ * Original 1920 × 1073 photo, uniformly scaled (1172/1920 ≈ 655/1073).
+ * Rotation of +0.35° clockwise about the front axle visually levels the
+ * rear half while keeping the front alignment essentially unchanged.
  */
 const originalFrame = {
   x: -57,
   y: -292,
   width: 1172,
   height: 655,
+  clockwiseDegrees: 0.35,
+  pivotX: 200,
+  pivotY: 205,
 };
 
 export default function VenereTransformation() {
@@ -57,11 +65,17 @@ export default function VenereTransformation() {
 
     <div className="vt-stage" ref={stage} onPointerDown={onPointerDown} onPointerMove={onPointerMove} aria-label="Confronto fotografico interattivo: Venere a sinistra, Maserati GranTurismo originale a destra">
       <div className="vt-venere" aria-hidden="true">
-        <VenereRender source={silver.images.side} framing={side.framing} height={side.height} label="Venere vista laterale, render configuratore" overlays={selectedOverlays({}, "side")} />
+        <svg viewBox={camera.framing} preserveAspectRatio="xMidYMid meet" focusable="false">
+          <image href={asset(silver.images.side)} x="0" y="0" width="1000" height={side.height} />
+          {overlays.map(item => <image key={item.src} href={asset(item.src)} x={item.x} y={item.y} width={item.width} height={item.height} />)}
+        </svg>
       </div>
       <div className="vt-granturismo" style={{ clipPath: `inset(0 0 0 ${position}%)` }} aria-hidden="true">
-        <svg viewBox={side.framing} preserveAspectRatio="xMidYMid meet" focusable="false">
-          <image href={asset("/images/venere/1067_p7_l.jpg")} x={originalFrame.x} y={originalFrame.y} width={originalFrame.width} height={originalFrame.height} preserveAspectRatio="none" />
+        <svg viewBox={camera.framing} preserveAspectRatio="xMidYMid meet" focusable="false">
+          <image href={asset("/images/venere/1067_p7_l.jpg")}
+            x={originalFrame.x} y={originalFrame.y} width={originalFrame.width} height={originalFrame.height}
+            transform={`rotate(${originalFrame.clockwiseDegrees} ${originalFrame.pivotX} ${originalFrame.pivotY})`}
+            preserveAspectRatio="xMidYMid meet" />
         </svg>
       </div>
       <span className="vt-divider" style={{ left: `${position}%` }} aria-hidden="true"><span>‹ ›</span></span>
