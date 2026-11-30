@@ -10,8 +10,6 @@ const slides = [
   { image: "/images/V3/web/front-logo.webp", eyebrow: "Carrozzeria contemporanea", title: <>Automobili costruite<br/><em>attorno a te.</em></>, link: "/atelier/" },
 ];
 
-const disciplines = ["Design", "Engineering", "Coachbuilding", "Bergamo · Italia"];
-
 export default function HomeExperience() {
   const [active, setActive] = useState(0);
 
@@ -53,9 +51,6 @@ export default function HomeExperience() {
       </div>
     </section>
 
-    <div className="discipline-rail" aria-label="Le discipline di Unica Automobili">
-      <div>{[...disciplines,...disciplines].map((item,index)=><span key={`${item}-${index}`}><b>{item}</b><i>✦</i></span>)}</div>
-    </div>
 
     <section className="collection-section" data-reveal>
       <div className="collection-head"><p className="section-tag light">/ La collezione</p><h2>Due anime.<br/><em>Una firma.</em></h2></div>

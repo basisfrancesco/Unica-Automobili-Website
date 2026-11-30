@@ -180,10 +180,6 @@ main,section,article,div{min-width:0}
 .cinematic-copy>a,.craft-copy>a{transition:letter-spacing .35s var(--ease),border-color .35s}
 .cinematic-copy>a:hover,.craft-copy>a:hover{letter-spacing:.22em;border-color:#fff}
 
-.discipline-rail{overflow:hidden;background:#d8c7aa;color:#111;white-space:nowrap;border-top:1px solid rgba(0,0,0,.12);border-bottom:1px solid rgba(0,0,0,.12)}
-.discipline-rail>div{display:flex;width:max-content;animation:unicaRail 24s linear infinite}
-.discipline-rail span{display:flex;align-items:center;gap:38px;padding:18px 38px 18px 0;font-size:9px;text-transform:uppercase;letter-spacing:.24em}
-.discipline-rail b{font-weight:600}.discipline-rail i{font:400 10px Georgia,serif;color:#6b5b48}
 
 .interactive-card{--pointer-x:0;--pointer-y:0;isolation:isolate}
 .interactive-card>img:first-child{will-change:transform}
@@ -203,36 +199,21 @@ main,section,article,div{min-width:0}
 
 @keyframes unicaPageWipe{0%{transform:scaleY(1);transform-origin:bottom}45%{transform:scaleY(0);transform-origin:bottom}100%{transform:scaleY(0)}}
 @keyframes unicaUnderline{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
-@keyframes unicaRail{to{transform:translateX(-50%)}}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   [data-reveal]{opacity:1!important;transform:none!important}
-  .discipline-rail>div{animation:none}
 }
 
 @media(max-width:1024px){
   .page-wipe{display:none}
-  .discipline-rail span{gap:28px;padding:15px 28px 15px 0}
 }
 
 @media(max-width:760px){
   .hero-grain{opacity:.07}
   .depth-stage .hero-slides,.craft-teaser>img{transform:none!important}
   .depth-stage.craft-teaser .craft-copy{transform:none}
-  .discipline-rail span{font-size:8px;letter-spacing:.2em}
   .collection-card::before,.card-glow{display:none}
   .collection-card:hover .collection-meta{transform:none}
 }
-
-
-/* Dedicated visible shortcut in the mobile menu */
-.mobile-prova-button{display:none}
-@media(max-width:1024px){
-  .mobile-prova-button{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:22px;padding:17px 19px;min-height:58px;background:#c8bba5;color:#0b202d;font:600 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.17em;transition:background .25s,transform .25s}
-  .mobile-prova-button span:last-child{font-size:21px;font-weight:400}
-  .mobile-prova-button:focus-visible{outline:2px solid #fff;outline-offset:4px}
-  .mobile-links{margin-top:20px}
-}
-@media(max-width:390px){.mobile-prova-button{padding:14px 16px;min-height:52px;margin-top:16px}.mobile-links{margin-top:14px}}
