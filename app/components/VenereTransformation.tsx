@@ -15,9 +15,7 @@ const overlays = selectedOverlays({}, "side");
  * Venere wheels: x ≈ 200, 812; GT wheels match these coordinates.
  */
 const camera = {
-  framing: "0 -85 1000 382.2044",
-  topOffset: 85,
-  height: 382.2044,
+  framing: "0 -85 1070 382.2044",
 };
 
 /**
