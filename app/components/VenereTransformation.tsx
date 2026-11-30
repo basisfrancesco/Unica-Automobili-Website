@@ -21,10 +21,10 @@ const silver = renderColours.find(colour => colour.slug === "argento") ?? render
  * The actual differences in the silhouette and wheel diameter remain visible.
  */
 const originalFrame = {
-  x: -32,
-  y: -274,
-  width: 1120,
-  height: 626,
+  x: -57,
+  y: -292,
+  width: 1172,
+  height: 655,
 };
 
 export default function VenereTransformation() {
