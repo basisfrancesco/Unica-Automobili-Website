@@ -9,18 +9,22 @@ const side = renderViews.find(view => view.id === "side")!;
 const silver = renderColours.find(colour => colour.slug === "argento") ?? renderColours[0];
 
 /**
- * Both vehicles occupy a single 1000 x 297.2 coordinate system.
- * The original 1920 x 1073 photograph is cropped by the SVG viewport,
- * never stretched. Wheel calibration measured on the full-resolution photo:
- * front ~390, rear ~1430, axle height ~815 in photograph pixels.
- * The 0.55 scale and offset place wheel centres near x220/x792 and y245
- * within the configurator side-view coordinate system.
+ * Calibrated against the two actual source images (no distortion).
+ * Original GranTurismo photo: 1920 × 1073 pixels.
+ * Wheel centres approximately (400, 820) and (1450, 820).
+ * Venere configurator render: 2200 × 654 pixels.
+ * Wheel centres approximately (440, 450) and (1786, 450).
+ *
+ * The SVG viewBox is 1000 × 297.2044; Venere wheels therefore land at
+ * x≈200 / x≈812, y≈205. Match both original wheels to those anchors using
+ * a uniform image scale of ~0.583 (1120 / 1920 = 626 / 1073).
+ * The actual differences in the silhouette and wheel diameter remain visible.
  */
 const originalFrame = {
-  x: 6,
-  y: -203,
-  width: 1056,
-  height: 590,
+  x: -32,
+  y: -274,
+  width: 1120,
+  height: 626,
 };
 
 export default function VenereTransformation() {
