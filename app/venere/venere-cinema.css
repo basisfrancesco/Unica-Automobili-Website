@@ -259,3 +259,25 @@
  .venere-cinema .vc-finale-photo {animation:none!important;transform:none!important;opacity:1!important;filter:none!important;clip-path:none!important}
  .venere-cinema [data-vc-motion] img {transform:none!important;transition:none!important}
 }
+
+
+/* Original Venere lettering, with a white finish for the coastal photograph. */
+.venere-cinema .vc-hero-copy h1 {
+  width:clamp(280px,34vw,540px);
+  max-width:100%;
+  line-height:0;
+  margin-bottom:22px;
+}
+.venere-cinema .vc-hero-wordmark {
+  display:block;
+  width:100%;
+  height:auto;
+  filter:brightness(0) invert(1);
+}
+@media(max-width:760px){
+  .venere-cinema .vc-hero-copy h1 {
+    width:min(340px,78vw);
+    margin-inline:auto;
+    margin-bottom:18px;
+  }
+}

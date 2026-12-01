@@ -21,7 +21,7 @@ export default function VenerePage(){
     <VenereMotion/>
     <section className="vc-hero" data-vc-motion="hero" aria-labelledby="venere-heading">
       <div className="vc-hero-media"><Photograph name="coast" alt="Venere blu, vista a tre quarti anteriore sulla costa" priority/></div>
-      <div className="vc-hero-copy"><h1 id="venere-heading">Venere</h1><p>La forma del desiderio.</p></div>
+      <div className="vc-hero-copy"><h1 id="venere-heading"><img className="vc-hero-wordmark" src={asset("/images/venere-wordmark.png")} alt="Venere" fetchPriority="high"/></h1><p>La forma del desiderio.</p></div>
       <a className="vc-hero-discover" href="#essenza">Scopri Venere <span aria-hidden="true">↓</span></a>
     </section>
 
