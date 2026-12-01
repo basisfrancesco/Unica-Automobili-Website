@@ -41,7 +41,7 @@ export default function VenerePage() {
     <VenereTransformation />
 
     <section className="refined-gallery-section" id="design" aria-labelledby="v-design-title">
-      <div className="refined-heading" data-reveal><p className="ed-label">Design</p><h2 id="v-design-title">Ogni linea ha<br/><em>una ragione.</em></h2><p>Una forma raccolta, riconoscibile da ogni prospettiva.</p></div>
+      <div className="refined-heading" data-reveal><p className="ed-label">Design</p><h2 id="v-design-title">Ogni linea ha<br/><em>una ragione.</em></h2><p>Una forma raccolta, riconoscibile da ogni prospettiva. Scorrendo, la Venere rivela le sue linee.</p></div>
       <ModelGallery id="venere-design" views={perspectives.map(view=>({...view,image:photo(view.image)}))}/>
     </section>
     <section className="refined-gallery-section refined-details" id="dettagli" aria-labelledby="v-detail-heading">
