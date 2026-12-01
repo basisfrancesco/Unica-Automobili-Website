@@ -257,3 +257,15 @@
  .vt-range>span{font-size:8px}
  .vt-footnote{padding:0 var(--v-pad);font-size:9px}
 }
+
+/* Maison continuity: retain the original render framing and aligned comparison. */
+.v-story.v-editorial{--v-paper:var(--paper);--v-gold:var(--sand)}
+.v-editorial h1,.v-editorial h2,.v-editorial h3,.v-editorial .v-opening h1 span,.v-editorial .v-mechanical-number,.v-editorial .v-signature-note{font-family:var(--display);letter-spacing:-.035em}
+.v-editorial .v-kicker{font-size:10px;letter-spacing:.19em}
+.v-editorial .v-origin-copy>p:not(.v-kicker),.v-details-intro>p:last-child,.v-detail-figure figcaption p{color:#58534c;font-size:15px}
+.v-editorial .v-flow-caption p,.v-editorial .v-mechanics-copy p:last-child{font-family:var(--sans);font-size:14px;color:#c0bbb2}
+.v-editorial .v-flow-caption{border-top-color:#c6b39270}
+.v-editorial .v-mechanics{background:#10191e}
+.v-editorial .v-signature-story{background:#e5ded2}
+.v-editorial .v-finale a{min-height:48px;padding:14px 18px;border:1px solid #c6b39290;transition:background .3s,color .3s}
+.v-editorial .v-finale a:hover{gap:50px;background:var(--paper);color:#151719}

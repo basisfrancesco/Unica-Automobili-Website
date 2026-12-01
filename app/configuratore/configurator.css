@@ -125,3 +125,19 @@ body:has(.venere-studio) .scroll-progress { display: none; }
   .studio-stage { grid-template-rows: minmax(0, 1fr) auto; }
 }
 
+
+/* Atelier: premium material treatment without changing the render pipeline. */
+body:has(.venere-studio) .site-header{background:#10171b}
+.venere-studio{background:#eeedeb}
+.venere-studio .studio-header{background:#f4f0e9;border-color:#b1a58f55}
+.venere-studio .studio-header h1,.venere-studio .studio-panel-heading h2,.venere-studio .studio-caption h2,.venere-studio .studio-section legend,.venere-studio .studio-summary h3{font-family:var(--display)}
+.venere-studio .studio-panel{background:#f8f5ef;border-color:#b1a58f55}
+.venere-studio .studio-views button{border-radius:0}
+.venere-studio .studio-views button.selected{border-color:#9c8665;background:#f9f6f0}
+.venere-studio .studio-swatches label{border-radius:0;transition:border-color .2s,background .2s}
+.venere-studio .studio-swatches label.chosen{border-color:#967e58;background:#e8dfd0}
+.venere-studio .studio-swatch{box-shadow:inset 0 0 0 1px #0003,0 1px 3px #0002}
+.venere-studio .studio-option-name{color:#34342f}
+.venere-studio .studio-actions a{background:#17242b;border:1px solid #17242b;letter-spacing:.035em;transition:background .25s,color .25s}
+.venere-studio .studio-actions a:hover{background:#e6dccb;color:#17242b}
+.venere-studio .studio-summary{padding:20px 16px;border:1px solid #b1a58f66;background:#f0eae0}
