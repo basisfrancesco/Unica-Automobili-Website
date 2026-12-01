@@ -1,76 +1,61 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { asset } from "../lib/assets";
-import { EditorialIntro, EditorialScene } from "../components/Editorial";
-import ModelGallery from "../components/ModelGallery";
+import VenereFilm, { type FilmImage, type FilmScene } from "../components/VenereFilm";
 import VenereTransformation from "../components/VenereTransformation";
 import "./venere.css";
+import "./venere-cinema.css";
 
-const photo = (name: string) => asset(`/images/V3/web/${name}.webp`);
-
-const perspectives = [
-  { image: "front-three-quarter", label: "Tre quarti", title: "La presenza è tutto.", text: "Bassa, larga, raccolta. Una linea di carattere che nasce dall’equilibrio tra proporzioni nuove e una memoria ancora riconoscibile.", alt: "Venere, tre quarti anteriore" },
-  { image: "side", label: "Profilo", title: "Una linea. Nessuna interruzione.", text: "Cofano disteso, abitacolo arretrato, coda compatta. Nel profilo si legge il senso di ogni trasformazione.", alt: "Venere, vista laterale completa" },
-  { image: "rear-three-quarter", label: "Posteriore", title: "L’ultima impressione.", text: "I volumi dietro i sedili accompagnano lo sguardo fino alla firma luminosa. Una forma che resta nella memoria.", alt: "Venere, tre quarti posteriore" },
+export const metadata: Metadata = {
+  title:"Venere — Unica Automobili",
+  description:"La reinterpretazione italiana della GranTurismo: proporzioni da barchetta, V8 aspirato e sei rapporti manuali.",
+};
+const photo=(name:string)=>asset(`/images/V3/web/${name}.webp`);
+const editorial=(name:string,alt:string):FilmImage=>({
+  src:asset(`/images/V3/editorial/${name}-1280.webp`),
+  srcSet:[640,1280,2560].map(width=>`${asset(`/images/V3/editorial/${name}-${width}.webp`)} ${width}w`).join(", "),
+  alt,
+});
+const coast=editorial("coast","Venere blu, vista a tre quarti anteriore sulla costa");
+const finale=editorial("atelier-finale","Venere color bronzo, vista posteriore in officina");
+const scenes:FilmScene[]=[
+  {label:"Proporzioni",title:"La purezza di una linea.",text:"Cofano disteso, abitacolo arretrato e passo accorciato. L’equilibrio nasce dalle proporzioni.",images:[{src:photo("side"),alt:"Profilo laterale completo di Venere"}]},
+  {label:"Identità",title:"Una forma, due prospettive.",text:"Dal frontale raccolto alla coda, il disegno conserva la stessa tensione delle superfici.",images:[editorial("coast-front","Venere blu, dettaglio del frontale sulla costa"),editorial("coast-rear","Venere blu vista da dietro sulla costa")]},
+  {label:"Materia",title:"La forma incontra la funzione.",text:"Cerchi, scarichi e superfici si integrano in un unico gesto.",images:[editorial("coast-wheel","Cerchio anteriore e scarichi laterali di Venere blu")]},
+  {anchor:"dettagli",label:"I dettagli",title:"Il carattere emerge da vicino.",text:"La firma luminosa e il disegno dei cerchi danno carattere alla carrozzeria, anche nei suoi elementi più piccoli.",images:[editorial("atelier-light","Dettaglio del faro anteriore di Venere bronzo"),editorial("atelier-wheel","Dettaglio del cerchio di Venere bronzo")]},
+  {label:"La firma",title:"Ogni elemento ha una ragione.",text:"Lo scarico laterale appartiene al disegno stesso della fiancata. La coda si riconosce in un cerchio di luce.",images:[editorial("atelier-exhaust","Scarichi laterali e fiancata di Venere bronzo"),editorial("atelier-rear","Dettaglio del fanale posteriore di Venere bronzo")]},
 ];
 
-const details = [
-  { image: "front-light", label: "Faro anteriore", title: "Lo sguardo.", text: "La luce entra nella scultura della carrozzeria: superfici, ombre e tecnologia si fondono in un gesto essenziale.", alt: "Dettaglio del nuovo faro anteriore Venere" },
-  { image: "side-vent", label: "Scarico laterale", title: "La voce.", text: "Lo scarico laterale fa parte del disegno e ne racconta il carattere. Nessun dettaglio è un’aggiunta casuale.", alt: "Dettaglio dello scarico laterale Venere" },
-  { image: "rear-light", label: "Fanale posteriore", title: "La firma.", text: "Un cerchio di luce emerge dai volumi della coda: immediato, riconoscibile, personale.", alt: "Dettaglio del fanale posteriore Venere" },
-];
-
-export default function VenerePage() {
-  return <main className="v-story v-editorial">
-    <section className="v-opening" aria-labelledby="venere-heading">
-      <div className="v-opening-copy">
-        <p className="v-kicker">Unica Automobili · Venere</p>
-        <h1 id="venere-heading">Venere<span>La forma del desiderio.</span></h1>
-        <p>Un’anima italiana.<br/>Una nuova libertà.</p>
-      </div>
-      <img className="v-opening-car" src={photo("front-three-quarter")} alt="Venere, vista completa a tre quarti anteriore" fetchPriority="high" width="2200" height="1228"/>
-      <div className="v-opening-bottom"><a href="#essenza">Scopri la sua storia <span aria-hidden="true">↓</span></a><span>V8 aspirato · Barchetta · Unica</span></div>
-      
+export default function VenerePage(){
+  return <main className="v-story venere-cinema">
+    <section className="vc-hero" aria-labelledby="venere-heading">
+      <div className="vc-hero-media"><img src={coast.src} srcSet={coast.srcSet} sizes="100vw" alt={coast.alt} fetchPriority="high"/></div>
+      <div className="vc-hero-copy"><p className="vc-label">Unica Automobili</p><h1 id="venere-heading">Venere</h1><p>La forma del desiderio.</p></div>
+      <div className="vc-hero-rail"><a href="#essenza">Esplora Venere <span aria-hidden="true">↓</span></a><span>Barchetta · V8 aspirato</span></div>
     </section>
-
-    <nav className="ed-chapter-nav" aria-label="Capitoli Venere"><a href="#essenza">Essenza</a><a href="#trasformazione">Trasformazione</a><a href="#design">Design</a><a href="#dettagli">Dettagli</a><a href="#meccanica">Meccanica</a><Link href="/configuratore/">Configura ↗</Link></nav>
-    <EditorialIntro id="essenza" label="L’essenza" title={<>La memoria di una GT.<br/><em>L’istinto di qualcosa di nuovo.</em></>}>
-      <p>Venere nasce dalla prima generazione Maserati GranTurismo. Ne conserva l’idea di un V8 4.7 aspirato e ne reinterpreta proporzioni, masse e rapporto con chi guida.</p>
-    </EditorialIntro>
-    <div className="ed-facts"><article><span>Architettura</span><strong>Passo corto.</strong></article><article><span>Motore</span><strong>4.7 V8</strong></article><article><span>Trasmissione</span><strong>Sei rapporti.</strong></article></div>
-
-    <VenereTransformation />
-
-    <section className="refined-gallery-section" id="design" aria-labelledby="v-design-title">
-      <div className="refined-heading" data-reveal><p className="ed-label">Design</p><h2 id="v-design-title">Ogni linea ha<br/><em>una ragione.</em></h2><p>Una forma raccolta, riconoscibile da ogni prospettiva. Scorrendo, la Venere rivela le sue linee.</p></div>
-      <ModelGallery id="venere-design" views={perspectives.map(view=>({...view,image:photo(view.image)}))}/>
-    </section>
-    <section className="refined-gallery-section refined-details" id="dettagli" aria-labelledby="v-detail-heading">
-      <div className="refined-heading" data-reveal><p className="ed-label">I dettagli</p><h2 id="v-detail-heading">Il carattere<br/>è nelle <em>sfumature.</em></h2></div>
-      <ModelGallery id="venere-details" detail views={details.map(view=>({...view,image:photo(view.image)}))}/>
-    </section>
-
-    <section className="v-mechanics" id="meccanica" aria-labelledby="v-mechanics-heading">
-      <div className="v-mechanics-heading" data-reveal><p className="v-kicker">Meccanica</p><h2 id="v-mechanics-heading">Prima di tutto,<br/><em>un’automobile.</em></h2></div>
-      <div className="v-mechanics-stories">
-        <article className="v-mechanics-story" data-reveal>
-          <div className="v-mechanics-image"><img src={asset("/images/venere/technical/engine.png")} alt="Il motore V8 4.7 della GranTurismo" loading="lazy"/></div>
-          <div className="v-mechanics-copy"><p className="v-kicker">Il motore</p><span className="v-mechanical-number">4.7<small>V8 aspirato</small></span><h3>Una voce da conservare.</h3><p>Il V8 viene riportato alla sua forma migliore e affinato con interventi mirati su respirazione, risposta e scarico. Il carattere rimane il vero dato da misurare.</p></div>
-        </article>
-        <article className="v-mechanics-story v-mechanics-story-reverse" data-reveal>
-          <div className="v-mechanics-image"><img src={asset("/images/venere/technical/gearbox.png")} alt="Comando del cambio manuale" loading="lazy"/></div>
-          <div className="v-mechanics-copy"><p className="v-kicker">La trasmissione</p><span className="v-mechanical-number">6<small>rapporti</small></span><h3>Il controllo torna nelle mani.</h3><p>La trasmissione transaxle MC-Shift viene ripensata nell’azionamento per restituire al pilota la leva, la frizione e il controllo diretto.</p></div>
-        </article>
+    <section className="vc-essence vc-light" id="essenza" aria-labelledby="vc-essence-title">
+      <div className="vc-wrap">
+        <div className="vc-heading" data-reveal><p className="vc-label">L’essenza</p><div><h2 id="vc-essence-title">Un’anima italiana.<br/><em>Una nuova libertà.</em></h2><p>Venere nasce dalla prima generazione Maserati GranTurismo. Ne conserva il carattere del V8 aspirato e ne ripensa proporzioni, masse e rapporto con chi guida.</p></div></div>
+        <dl className="vc-specs" data-reveal><div><dt>Motore</dt><dd>4.7 <small>V8 aspirato</small></dd></div><div><dt>Trasmissione</dt><dd>6 <small>rapporti manuali</small></dd></div><div><dt>Architettura</dt><dd>Barchetta<small>Passo accorciato</small></dd></div></dl>
       </div>
     </section>
-
-    <section className="ed-signatures">
-      <div className="ed-dark-intro" data-reveal><p className="ed-label">L’identità</p><h2>Unica, nel nome.<br/><em>Venere, nell’anima.</em></h2></div>
-      <div className="ed-signature-pair">
-        <figure><img src={photo("front-logo")} alt="Lo scudo Unica sul cofano" loading="lazy"/><figcaption><span>01 / UNICA</span><strong>La firma di chi la immagina.</strong></figcaption></figure>
-        <figure><img src={photo("rear-logo")} alt="Il nome Venere sulla coda" loading="lazy"/><figcaption><span>02 / VENERE</span><strong>Il nome che ne racconta la forma.</strong></figcaption></figure>
+    <section className="vc-design" id="design" aria-labelledby="vc-design-title">
+      <div className="vc-wrap vc-design-intro" data-reveal><div className="vc-heading"><p className="vc-label">Design</p><div><h2 id="vc-design-title">Dalla forma<br/><em>al dettaglio.</em></h2><p>Una sola identità, raccontata da prospettive diverse.</p></div></div></div>
+      <VenereFilm scenes={scenes}/>
+    </section>
+    <VenereTransformation/>
+    <section className="vc-mechanics" id="meccanica" aria-labelledby="vc-mechanics-title">
+      <div className="vc-wrap">
+        <div className="vc-heading" data-reveal><p className="vc-label">Meccanica</p><div><h2 id="vc-mechanics-title">Il piacere <em>di guidare.</em></h2><p>Una meccanica straordinaria, un rapporto diretto con l’automobile.</p></div></div>
+        <div className="vc-mechanical-grid">
+          <article data-reveal><figure><img src={asset("/images/venere/technical/engine.png")} alt="Motore V8 4.7 della GranTurismo" loading="lazy"/></figure><div className="vc-mechanical-caption"><p className="vc-label">Il motore</p><h3>4.7 <span>V8 aspirato</span></h3><p>Respirazione, risposta e scarico: interventi mirati per conservare il carattere del motore.</p></div></article>
+          <article data-reveal><figure><img src={asset("/images/venere/technical/gearbox.png")} alt="Comando del cambio manuale" loading="lazy"/></figure><div className="vc-mechanical-caption"><p className="vc-label">La trasmissione</p><h3>6 <span>rapporti. Tre pedali.</span></h3><p>La trasmissione transaxle MC-Shift ripensata nell’azionamento per restituire il controllo diretto al pilota.</p></div></article>
+        </div>
       </div>
     </section>
-
-    <EditorialScene id="configuratore" image={photo("rear-three-quarter")} alt="Venere vista da dietro a tre quarti" contain label="Su misura" title={<>Immaginala.<br/><em>Falla tua.</em></>}><Link className="maison-action" href="/configuratore/">Configura la tua Venere <span aria-hidden="true">↗</span></Link></EditorialScene>
+    <section className="vc-finale" id="configuratore" aria-labelledby="vc-finale-title">
+      <div className="vc-finale-photo"><img src={finale.src} srcSet={finale.srcSet} sizes="(max-width: 760px) 100vw, 60vw" alt={finale.alt} loading="lazy"/></div>
+      <div className="vc-finale-copy" data-reveal><p className="vc-label">Su misura</p><h2 id="vc-finale-title">Una Venere.<br/><em>La tua.</em></h2><p>Colori, materiali e finiture. Immagina la tua interpretazione.</p><Link className="maison-action" href="/configuratore/">Configura Venere <span aria-hidden="true">↗</span></Link><Link className="vc-text-link" href="/atelier/#contatti">Parla con l’atelier <span aria-hidden="true">↗</span></Link></div>
+    </section>
   </main>;
 }
