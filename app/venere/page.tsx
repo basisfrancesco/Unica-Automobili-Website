@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { asset } from "../lib/assets";
+import { EditorialIntro, EditorialScene, EditorialCTA } from "../components/Editorial";
 import VenereTransformation from "../components/VenereTransformation";
 import "./venere.css";
 
@@ -30,53 +31,38 @@ export default function VenerePage() {
       <span className="v-outline" aria-hidden="true">VENERE</span>
     </section>
 
-    <section className="v-origin" id="essenza">
-      <div className="v-origin-art" data-reveal>
-        <img src={photo("front-light")} alt="Il dettaglio luminoso del frontale Venere" loading="lazy"/>
-        <span className="v-photo-note">Disegnata per essere riconosciuta</span>
-        <img className="v-origin-seal" src={photo("front-logo")} alt="Scudo Unica sulla carrozzeria" loading="lazy"/>
-      </div>
-      <div className="v-origin-copy" data-reveal>
-        <p className="v-kicker">L’essenza / Da Bergamo, Italia</p>
-        <h2>La memoria<br/>di una GT.<br/><em>L’istinto di<br/>qualcosa di nuovo.</em></h2>
-        <p>Venere nasce dalla prima generazione Maserati GranTurismo. Ne conserva l’idea di un V8 4.7 aspirato e ne reinterpreta proporzioni, masse e rapporto con chi guida.</p>
-        <div className="v-origin-foot"><span>Passo accorciato.<br/>Masse raccolte.</span><span>Sei rapporti.<br/>Tre pedali.</span></div>
-      </div>
-    </section>
+    <nav className="ed-chapter-nav" aria-label="Capitoli Venere"><a href="#essenza">01 / Essenza</a><a href="#trasformazione">02 / Trasformazione</a><a href="#design">03 / Design</a><a href="#dettagli">04 / Dettagli</a><a href="#meccanica">05 / Meccanica</a><Link href="/configuratore/">Configura ↗</Link></nav>
+    <EditorialIntro id="essenza" label="01 / L’essenza" title={<>La memoria di una GT.<br/><em>L’istinto di qualcosa di nuovo.</em></>}>
+      <p>Venere nasce dalla prima generazione Maserati GranTurismo. Ne conserva l’idea di un V8 4.7 aspirato e ne reinterpreta proporzioni, masse e rapporto con chi guida.</p>
+    </EditorialIntro>
+    <div className="ed-facts"><article><span>01 / Architettura</span><strong>Passo corto.</strong></article><article><span>02 / Motore</span><strong>4.7 V8</strong></article><article><span>03 / Trasmissione</span><strong>Sei rapporti.</strong></article></div>
 
     <VenereTransformation />
 
-    <section className="v-flow" id="design" aria-labelledby="v-design-title">
-      <div className="v-flow-intro" data-reveal>
-        <p className="v-kicker">La forma / Una storia da attraversare</p>
-        <h2 id="v-design-title">Ogni prospettiva<br/><em>rivela qualcosa.</em></h2>
-        <p>Non serve scegliere una vista. Segui le superfici e lascia che sia lo scorrimento a raccontare la Venere.</p>
-      </div>
-      {perspectives.map((view, index) => <article className={`v-flow-scene v-flow-scene-${index+1}`} key={view.image}>
-        <div className="v-flow-visual"><img src={photo(view.image)} alt={view.alt} loading="lazy" width="2200" height="1228"/></div>
-        <div className="v-flow-caption" data-reveal>
-          <span>{view.label}</span>
-          <h3>{view.title}</h3>
-          <p>{view.text}</p>
-        </div>
+    <section className="ed-perspectives" id="design" aria-labelledby="v-design-title">
+      <div className="ed-dark-intro" data-reveal><p className="ed-label">03 / La forma</p><h2 id="v-design-title">Ogni prospettiva<br/><em>rivela qualcosa.</em></h2></div>
+      {perspectives.map((view,index) => <article className="ed-perspective" key={view.image}>
+        <div className="ed-perspective-art"><span aria-hidden="true" className="ed-perspective-index">0{index+1}</span><img src={photo(view.image)} alt={view.alt} loading="lazy" width={2200} height={1228}/></div>
+        <div className="ed-perspective-caption" data-reveal><p className="ed-label">{view.label}</p><h3>{view.title}</h3><p>{view.text}</p></div>
       </article>)}
     </section>
 
-    <section className="v-details" aria-labelledby="v-detail-heading">
-      <div className="v-details-intro" data-reveal>
-        <p className="v-kicker">Avvicinati / I dettagli</p>
-        <h2 id="v-detail-heading">Il carattere<br/>è nelle <em>sfumature.</em></h2>
-        <p>Tre dettagli, un unico linguaggio. Nessuna scheda da aprire: ogni elemento trova naturalmente il suo spazio.</p>
-      </div>
-      <div className="v-details-grid">
-        {details.map((item, index) => <figure className={`v-detail-figure v-detail-figure-${index+1}`} key={item.image} data-reveal>
-          <div className="v-detail-photo"><img src={photo(item.image)} alt={item.alt} loading="lazy"/></div>
-          <figcaption><span>{item.index} / 03</span><h3>{item.title}</h3><p>{item.text}</p></figcaption>
+    <section className="ed-details" id="dettagli" aria-labelledby="v-detail-heading">
+      <div className="ed-dark-intro" data-reveal><p className="ed-label">04 / Avvicinati</p><h2 id="v-detail-heading">Il carattere<br/>è nelle <em>sfumature.</em></h2><p>Tre dettagli, un unico linguaggio. La luce, la voce, la firma.</p></div>
+      <div className="ed-detail-sequence">
+        {details.map((item,index) => <figure className="ed-detail-scene" key={item.image} style={{zIndex:index+1}}>
+          <img src={photo(item.image)} alt={item.alt} loading="lazy"/>
+          <div className="ed-detail-veil" aria-hidden="true"/>
+          <figcaption className="ed-detail-content">
+            <div className="ed-detail-chapter"><span className="ed-label">VENERE / DETTAGLI</span><span>{item.index} / 03</span></div>
+            <div className="ed-detail-story"><p className="ed-label">Dettaglio {item.index}</p><h3>{item.title}</h3><p>{item.text}</p></div>
+            <div className="ed-detail-rail" aria-hidden="true">{details.map((detail,i)=><span key={detail.image} className={index===i?"current":""}>0{i+1} <i/>{detail.title}</span>)}</div>
+          </figcaption>
         </figure>)}
       </div>
     </section>
 
-    <section className="v-mechanics" aria-labelledby="v-mechanics-heading">
+    <section className="v-mechanics" id="meccanica" aria-labelledby="v-mechanics-heading">
       <div className="v-mechanics-heading" data-reveal><p className="v-kicker">Sotto la pelle / Il gesto di guidare</p><h2 id="v-mechanics-heading">Prima di tutto,<br/><em>un’automobile.</em></h2></div>
       <div className="v-mechanics-stories">
         <article className="v-mechanics-story" data-reveal>
@@ -90,16 +76,15 @@ export default function VenerePage() {
       </div>
     </section>
 
-    <section className="v-signature-story">
-      <div className="v-signature-heading" data-reveal><p className="v-kicker">L’identità / Due segni, una storia</p><h2>Unica, nel nome.<br/><em>Venere, nell’anima.</em></h2></div>
-      <figure className="v-signature-front" data-reveal><img src={photo("front-logo")} alt="Lo scudo Unica sul cofano" loading="lazy"/><figcaption>La firma di chi la immagina.</figcaption></figure>
-      <figure className="v-signature-rear" data-reveal><img src={photo("rear-logo")} alt="Il nome Venere sulla coda" loading="lazy"/><figcaption>Il nome che ne racconta la forma.</figcaption></figure>
-      <p className="v-signature-note">Superfici, riflessi, piccoli segni.<br/>La stessa cura, a ogni distanza.</p>
+    <section className="ed-signatures">
+      <div className="ed-dark-intro" data-reveal><p className="ed-label">06 / L’identità</p><h2>Unica, nel nome.<br/><em>Venere, nell’anima.</em></h2></div>
+      <div className="ed-signature-pair">
+        <figure><img src={photo("front-logo")} alt="Lo scudo Unica sul cofano" loading="lazy"/><figcaption><span>01 / UNICA</span><strong>La firma di chi la immagina.</strong></figcaption></figure>
+        <figure><img src={photo("rear-logo")} alt="Il nome Venere sulla coda" loading="lazy"/><figcaption><span>02 / VENERE</span><strong>Il nome che ne racconta la forma.</strong></figcaption></figure>
+      </div>
     </section>
 
-    <section className="v-finale" id="configuratore">
-      <img src={photo("rear-three-quarter")} alt="Venere vista da dietro a tre quarti" loading="lazy" width="2200" height="1228"/>
-      <div data-reveal><p className="v-kicker">Il prossimo capitolo / Il tuo</p><h2>Immaginala.<br/><em>Falla tua.</em></h2><Link href="/configuratore/">Configura la tua Venere <span aria-hidden="true">↗</span></Link></div>
-    </section>
+    <EditorialScene id="configuratore" image={photo("rear-three-quarter")} alt="Venere vista da dietro a tre quarti" contain label="07 / Il tuo capitolo" title={<>Immaginala.<br/><em>Falla tua.</em></>}><Link className="maison-action" href="/configuratore/">Configura la tua Venere <span aria-hidden="true">↗</span></Link></EditorialScene>
+    <EditorialCTA label="L’atelier / Su misura" title={<>Il prossimo capitolo<br/><em>inizia con te.</em></>} href="/atelier/#contatti" action="Parliamone"/>
   </main>;
 }

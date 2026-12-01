@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./premium.css";
+import "./editorial.css";
 import SiteChrome from "./components/SiteChrome";
 
 export const metadata: Metadata = {

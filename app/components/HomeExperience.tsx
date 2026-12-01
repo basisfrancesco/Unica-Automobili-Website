@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { asset } from "../lib/assets";
 
 const chapters = [
@@ -14,12 +14,30 @@ const photo = (name: string) => asset(`/images/V3/web/${name}.webp`);
 
 export default function HomeExperience() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const playing = !paused && !reduced && !hidden;
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setReduced(media.matches);
+    const syncVisibility = () => setHidden(document.hidden);
+    syncMotion(); syncVisibility();
+    media.addEventListener("change", syncMotion);
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => { media.removeEventListener("change", syncMotion); document.removeEventListener("visibilitychange", syncVisibility); };
+  }, []);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => setActive(value => (value + 1) % chapters.length), 7500);
+    return () => window.clearTimeout(timer);
+  }, [active, playing]);
   const chapter = chapters[active];
 
   return <div className="unica-home">
-    <section className="maison-hero" aria-label="Unica Automobili">
+    <section className="maison-hero" aria-label="Unica Automobili" data-playing={playing} onFocusCapture={event => { if (!event.currentTarget.contains(event.relatedTarget) && event.target.matches(":focus-visible")) setPaused(true); }}>
       <div className="maison-hero-art" data-scene={active}>
-        {chapters.map((item, index) => <img key={item.image} src={photo(item.image)} alt={active === index ? item.alt : ""} aria-hidden={active !== index} className={active === index ? "is-current" : ""} fetchPriority={index === 0 ? "high" : "auto"} loading={index === 0 ? "eager" : "lazy"} width={2200} height={1228}/>)}
+        {chapters.map((item, index) => <img key={item.image} src={photo(item.image)} alt={active === index ? item.alt : ""} aria-hidden={active !== index} className={active === index ? "is-current" : ""} fetchPriority={index === 0 ? "high" : "auto"} loading="eager" width={2200} height={1228}/>)}
       </div>
       <div className="maison-hero-shade" aria-hidden="true"/>
       <div className="maison-hero-caption" aria-hidden="true"><span>UNICA / AUTOMOBILI</span><span>BERGAMO · ITALIA</span></div>
@@ -34,7 +52,7 @@ export default function HomeExperience() {
         <div className="maison-chapters" role="group" aria-label="Capitoli della presentazione">
           {chapters.map((item,index) => <button key={item.image} type="button" aria-pressed={active===index} onClick={()=>setActive(index)}><span>0{index+1}</span><strong>{item.label}</strong></button>)}
         </div>
-        <span className="maison-counter" aria-hidden="true">0{active+1} <i/> 03</span>
+        <div className="maison-playback"><span className="maison-counter" aria-hidden="true">0{active+1} <i/> 03</span>{!reduced && <button className="maison-play" type="button" onClick={()=>setPaused(value=>!value)} aria-label={paused ? "Riproduci presentazione" : "Metti in pausa la presentazione"}><span aria-hidden="true">{paused ? "▷" : "Ⅱ"}</span></button>}</div>
       </div>
     </section>
 

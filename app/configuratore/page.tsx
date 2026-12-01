@@ -20,7 +20,7 @@ export default function ConfiguratorPage() {
   return <main className="venere-studio">
     <header className="studio-header">
       <Link href="/venere/" className="studio-back"><span aria-hidden="true">←</span> Venere</Link>
-      <h1>Atelier <em>Venere</em></h1><span className="studio-edition">Unica Automobili</span>
+      <h1>Atelier <em>Venere</em></h1><span className="studio-edition">UNICA / COMMISSIONE SU MISURA</span>
     </header>
     <div className="studio-workspace">
       <nav className="studio-views" aria-label="Scegli la vista dell’auto">
@@ -33,15 +33,16 @@ export default function ConfiguratorPage() {
         </button>)}
       </nav>
       <section className="studio-stage" aria-label="Anteprima della tua Venere">
-        <div className="studio-stage-heading"><span className="studio-eyebrow">La tua Venere</span><span>{view.label}</span></div>
+        <div className="studio-stage-heading"><span className="studio-eyebrow">01 / La tua Venere</span><span className="studio-view-indicator">{view.label} · {renderViews.findIndex(item => item.id === viewId)+1}/{renderViews.length}</span></div>
         <div className="studio-image"><VenereRender source={colour.images[viewId]} overlays={overlays} framing={view.framing} height={view.height} label={label} /></div>
         <div className="studio-caption"><div><span className="studio-eyebrow">Carrozzeria</span><h2>{colour.name}</h2></div><p>Cerchi {choices[0].selected.name}<br />Interni {choices[1].selected.name}</p></div>
       </section>
       <aside className="studio-panel" aria-label="Personalizza la tua Venere">
-        <div className="studio-panel-heading"><span className="studio-eyebrow">La tua interpretazione</span><h2>La tua Venere.</h2></div>
+        <div className="studio-panel-heading"><span className="studio-eyebrow">02 / La tua interpretazione</span><h2>La tua Venere.</h2></div>
+        <nav className="studio-material-nav" aria-label="Vai alla personalizzazione"><button type="button" onClick={()=>document.getElementById("studio-paint")?.scrollIntoView({block:"start",behavior:"auto"})}>Carrozzeria</button>{choices.map(group=><button type="button" key={group.id} onClick={()=>document.getElementById(`studio-${group.id}`)?.scrollIntoView({block:"start",behavior:"auto"})}>{group.label}</button>)}</nav>
         <div className="studio-options" tabIndex={0} role="region" aria-label="Personalizzazioni disponibili, menu scorrevole">
-          <fieldset className="studio-section">
-            <legend><span>01</span>Carrozzeria</legend><p>Scegli il colore della tua Venere.</p>
+          <fieldset className="studio-section" id="studio-paint">
+            <legend><span>01</span>Carrozzeria</legend><p>Selezione attuale · <strong>{colour.name}</strong></p>
             <div className="studio-swatches studio-swatches-paint">
               {renderColours.map((option, index) => <label key={option.slug} className={colour.slug === option.slug ? "chosen" : ""}
                 onPointerEnter={() => preloadRender(option.images[viewId], overlays)}>
@@ -52,9 +53,9 @@ export default function ConfiguratorPage() {
               </label>)}
             </div>
           </fieldset>
-          {choices.map((group, groupIndex) => <fieldset key={group.id} className="studio-section">
+          {choices.map((group, groupIndex) => <fieldset key={group.id} id={`studio-${group.id}`} className="studio-section">
             <legend><span>0{groupIndex + 2}</span>{group.label}</legend>
-            <p>{group.id !== "interior" && viewId !== "side" ? "Osserva questo dettaglio nella vista laterale." : "Scegli la tua finitura."}</p>
+            <p>Selezione attuale · <strong>{group.selected.name}</strong>{group.id !== "interior" && viewId !== "side" && <><br/>Osserva il dettaglio nella vista laterale.</>}</p>
             <div className="studio-swatches studio-swatches-paint">
               {group.options.map((option, index) => {
                 const next = { ...selection, [group.id]: index };

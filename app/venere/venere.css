@@ -269,3 +269,20 @@
 .v-editorial .v-signature-story{background:#e5ded2}
 .v-editorial .v-finale a{min-height:48px;padding:14px 18px;border:1px solid #c6b39290;transition:background .3s,color .3s}
 .v-editorial .v-finale a:hover{gap:50px;background:var(--paper);color:#151719}
+
+/* Match the Maison chapter system; keep the comparison coordinates untouched. */
+.v-story.v-editorial{overflow:clip}
+.v-editorial .v-opening{background:#17171c}
+.v-editorial .v-opening-copy{left:var(--gutter)}
+.v-editorial .v-opening-bottom{left:var(--gutter);right:var(--gutter);border-top:1px solid #ffffff2e;padding-top:18px}
+.v-editorial .v-opening h1{font-family:var(--display)}
+.v-editorial .vt-section{background:#e5dfd4;padding-inline:var(--gutter)}
+.v-editorial .vt-stage{box-shadow:none;border:1px solid #a99b86}
+.v-editorial .v-mechanics{background:#10191e;padding-inline:var(--gutter)}
+.v-editorial .v-mechanics-stories{gap:0;border-block:1px solid #ffffff2e}
+.v-editorial .v-mechanics-story{gap:0;border-bottom:1px solid #ffffff2e}
+.v-editorial .v-mechanics-story:last-child{border:0}
+.v-editorial .v-mechanics-image{background:#17191b;min-height:clamp(300px,37vw,530px)}
+.v-editorial .v-mechanics-story .v-mechanics-copy{padding:clamp(25px,5vw,80px)}
+.v-editorial .v-mechanical-number{font-variant-numeric:lining-nums}
+@media(max-width:900px){.v-editorial .v-mechanics-story .v-mechanics-copy{padding:32px 0 42px}.v-editorial .v-mechanics-image{min-height:240px}}

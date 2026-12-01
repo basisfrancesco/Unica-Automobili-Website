@@ -33,7 +33,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
     const revealItems = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     revealItems.forEach((element, index) => element.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 70}ms`));
     const observer = new IntersectionObserver(
-      entries => entries.forEach(entry => entry.isIntersecting && entry.target.classList.add("is-visible")),
+      entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); } }),
       { threshold: .12, rootMargin: "0px 0px -5% 0px" }
     );
     revealItems.forEach(element => observer.observe(element));
@@ -60,18 +60,18 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
     <div className="page-wipe" key={pathname} aria-hidden="true" />
     <div className="scroll-progress" style={{ transform: `scaleX(${progress / 100})` }} />
     <header className={scrolled || menuOpen || modelsOpen ? "site-header scrolled" : "site-header"}>
-      <Link className="brand" href="/" aria-label="Unica Automobili, homepage"><img src={asset("/images/unica-logo.jpeg")} alt="" /><span>UNICA <small>AUTOMOBILI</small></span></Link>
+      <Link className="brand" href="/" onClick={()=>{setMenuOpen(false);setModelsOpen(false);}} aria-label="Unica Automobili, homepage"><img src={asset("/images/unica-logo.jpeg")} alt="" /><span>UNICA <small>AUTOMOBILI</small></span></Link>
       <nav className="desktop-nav" aria-label="Navigazione principale">
         <button className={modelsOpen || modelCurrent ? "models-trigger active" : "models-trigger"} onClick={() => setModelsOpen(!modelsOpen)} aria-expanded={modelsOpen} aria-controls="unica-models-menu">Modelli <i /></button>
         <Link className={isCurrent("/configuratore") ? "nav-current" : ""} href="/configuratore/">Configura</Link>
         <Link className={isCurrent("/chi-siamo") ? "nav-current" : ""} href="/chi-siamo/">Chi siamo</Link>
         <Link className={isCurrent("/atelier") ? "nav-current" : ""} href="/atelier/">Atelier</Link>
-        <Link className="nav-contact" href="/atelier/#contatti">Parliamone <span>↗</span></Link>
+        <Link className="nav-contact" href="/atelier/#contatti" onClick={()=>setModelsOpen(false)}>Parliamone <span>↗</span></Link>
       </nav>
       <button className={menuOpen ? "menu-button active" : "menu-button"} onClick={() => { setMenuOpen(!menuOpen); setModelsOpen(false); }} aria-expanded={menuOpen} aria-controls="unica-mobile-menu" aria-label={menuOpen ? "Chiudi menu" : "Apri menu"}><span /><span /></button>
     </header>
 
-    <div className={modelsOpen ? "models-dropdown open" : "models-dropdown"} id="unica-models-menu" aria-hidden={!modelsOpen} inert={!modelsOpen}>
+    <div onClick={event => { if ((event.target as Element).closest("a")) setModelsOpen(false); }} className={modelsOpen ? "models-dropdown open" : "models-dropdown"} id="unica-models-menu" aria-hidden={!modelsOpen} inert={!modelsOpen}>
       <div className="dropdown-label"><span>La collezione</span><p>Due progetti. Una sola idea di automobile.</p></div>
       <Link className="dropdown-model" href="/venere/">
         <img className="dropdown-photo" src={asset("/images/V3/web/front-three-quarter.webp")} alt="" />
@@ -84,13 +84,13 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
     </div>
     <button className={modelsOpen ? "menu-backdrop show" : "menu-backdrop"} onClick={() => setModelsOpen(false)} tabIndex={modelsOpen ? 0 : -1} aria-hidden={!modelsOpen} aria-label="Chiudi menu modelli" />
 
-    <div className={menuOpen ? "mobile-menu open" : "mobile-menu"} id="unica-mobile-menu" aria-hidden={!menuOpen} inert={!menuOpen}>
+    <div onClick={event => { if ((event.target as Element).closest("a")) setMenuOpen(false); }} className={menuOpen ? "mobile-menu open" : "mobile-menu"} id="unica-mobile-menu" aria-hidden={!menuOpen} inert={!menuOpen}>
       <div className="mobile-menu-kicker">Unica Automobili · Italia</div>
       <div className="mobile-links"><Link href="/">Home</Link><Link href="/venere/"><small>01</small><img src={asset("/images/venere-wordmark.png")} alt="Venere" /></Link><Link href="/breadvan/"><small>02</small><img src={asset("/images/breadvan-wordmark.png")} alt="Breadvan" /></Link><Link href="/configuratore/">Configura Venere</Link><Link href="/chi-siamo/">Chi siamo</Link><Link href="/atelier/">Atelier</Link></div>
       <a className="mobile-contact" href="mailto:unica.automobili@gmail.com">unica.automobili@gmail.com ↗</a>
     </div>
 
     {children}
-    {!isConfigurator && <footer id="footer-contatti"><div className="footer-top"><div><p className="section-tag light">/ Inizia il tuo progetto</p><h2>Creiamo qualcosa<br />di <em>irripetibile.</em></h2></div><a href="mailto:unica.automobili@gmail.com">unica.automobili@gmail.com <span>↗</span></a></div><div className="footer-bottom"><div className="brand footer-brand"><img src={asset("/images/unica-logo.jpeg")} alt="" /><span>UNICA <small>AUTOMOBILI</small></span></div><p>Carrozzeria contemporanea italiana.</p><div><Link href="/chi-siamo/">Chi siamo</Link><Link href="/atelier/">Atelier</Link></div><p>© {new Date().getFullYear()} Unica Automobili</p></div></footer>}
+    {!isConfigurator && <footer id="footer-contatti"><div className="footer-top"><div><p className="section-tag light">/ Inizia il tuo progetto</p><h2>Creiamo qualcosa<br />di <em>irripetibile.</em></h2></div><a href="mailto:unica.automobili@gmail.com">unica.automobili@gmail.com <span>↗</span></a></div><div className="ed-footer-index"><span>BERGAMO · ITALIA</span><nav aria-label="Collegamenti finali"><Link href="/venere/">Venere</Link><Link href="/breadvan/">Breadvan</Link><Link href="/configuratore/">Configura</Link><Link href="/chi-siamo/">Chi siamo</Link><Link href="/atelier/">Atelier</Link></nav></div><div className="footer-bottom"><div className="brand footer-brand"><img src={asset("/images/unica-logo.jpeg")} alt="" /><span>UNICA <small>AUTOMOBILI</small></span></div><p>Carrozzeria contemporanea italiana.</p><div><Link href="/chi-siamo/">Chi siamo</Link><Link href="/atelier/">Atelier</Link></div><p>© {new Date().getFullYear()} Unica Automobili</p></div></footer>}
   </>;
 }
