@@ -160,3 +160,12 @@ body:has(.venere-studio) .site-header{background:#10171b}
 .venere-studio .studio-actions{background:#f0ece4}
 @media(max-width:700px){.venere-studio .studio-material-nav{padding:0 8px;flex-wrap:nowrap;overflow-x:auto}.venere-studio .studio-material-nav button{white-space:nowrap;min-height:36px;padding:8px}.venere-studio .studio-swatches label{min-height:68px;padding:10px}.venere-studio .studio-stage-heading{border:0}}
 @media(max-height:500px) and (orientation:landscape){.venere-studio .studio-material-nav{display:none}}
+
+/* Match the site's restrained finish while preserving the original render canvas. */
+.venere-studio .studio-panel-heading{background:#f8f5ef;color:#242420;border-color:#b9ae9d70}
+.venere-studio .studio-panel-heading .studio-eyebrow{color:#74654e}
+.venere-studio .studio-panel-heading h2{font-size:clamp(23px,2.4vw,32px)}
+.venere-studio .studio-material-nav{background:#f8f5ef}
+.venere-studio .studio-swatches label{background:transparent;box-shadow:none;border-color:#b9ae9d60}
+.venere-studio .studio-swatches label.chosen{background:#e8e0d3;border-color:#8c7552;box-shadow:inset 0 -2px #8c7552}
+.venere-studio .studio-summary{background:transparent;border:0;border-top:1px solid #b9ae9d70;padding:24px 0}
