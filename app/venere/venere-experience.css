@@ -1,0 +1,103 @@
+
+/* A signature experience: a design study and one moving photographic poster.
+   All sections remain in normal page flow. */
+.venere-cinema .vc-essence{padding-block:var(--vc-space)}
+.venere-cinema .vx-design{
+  background:#17171c;color:var(--vc-paper);
+  padding-top:clamp(60px,7vw,106px);
+}
+.venere-cinema .vx-design .vc-label{color:var(--v-gold)}
+.venere-cinema .vx-design .vc-body{color:#c6c1b6}
+.venere-cinema .vx-study{
+  max-width:1600px;margin:clamp(24px,4vw,56px) auto 0;
+  background:#17171c;color:#f0ede6;
+}
+.venere-cinema .vx-study-stage{
+  position:relative;isolation:isolate;width:100%;aspect-ratio:2200/1228;
+}
+.venere-cinema .vx-study-stage>img{display:block;width:100%;height:100%;object-fit:contain}
+.venere-cinema .vx-drawing{position:absolute;inset:0;width:100%;height:100%;color:#e5cda6b0;pointer-events:none}
+.venere-cinema .vx-pin{
+  position:absolute;z-index:2;display:grid;place-items:center;
+  width:44px;height:44px;transform:translate(-50%,-50%);
+  background:#17171cc9;border:1px solid #e6d6bc;color:#f0ede6;border-radius:50%;
+  font:500 10px/1 var(--sans,Arial,sans-serif);
+  box-shadow:0 0 0 7px #17171c50;
+  transition:background .3s,color .3s,box-shadow .3s;
+}
+.venere-cinema .vx-pin[aria-pressed=true]{background:#e5cda6;color:#17171c;box-shadow:0 0 0 8px #e5cda638}
+.venere-cinema .vx-pin:is(:hover,:focus-visible){box-shadow:0 0 0 12px #e5cda632}
+.venere-cinema .vx-stage-label{
+  position:absolute;left:var(--vc-gutter);top:clamp(14px,2.7vw,40px);
+  text-transform:uppercase;letter-spacing:.16em;font-size:10px;color:#e5cda6;
+}
+.venere-cinema .vx-study-controls{
+  max-width:1280px;padding:0 var(--vc-gutter) clamp(42px,5vw,76px);margin-inline:auto;
+}
+.venere-cinema .vx-study-tabs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-block:1px solid #ffffff25;
+}
+.venere-cinema .vx-study-tabs button{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:15px 8px;min-height:54px;background:none;border:0;border-bottom:1px solid transparent;
+  color:#c6c1b6;font:500 11px/1.5 var(--sans,Arial,sans-serif);text-transform:uppercase;letter-spacing:.12em;
+  transition:color .25s,border-color .25s;
+}
+.venere-cinema .vx-study-tabs button>span{font-size:10px;color:var(--v-gold)}
+.venere-cinema .vx-study-tabs button[aria-pressed=true]{color:white;border-bottom-color:var(--v-gold)}
+.venere-cinema .vx-study-caption{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;
+  align-items:baseline;padding:32px 0 18px;min-height:130px;
+  animation:vx-caption-in .45s cubic-bezier(.16,1,.3,1) both;
+}
+.venere-cinema .vx-study-caption h3{font:400 clamp(29px,3vw,44px)/1.08 var(--display,Georgia,serif);letter-spacing:-.035em}
+.venere-cinema .vx-study-caption p{font:400 15px/1.75 var(--sans,Arial,sans-serif);color:#c6c1b6;max-width:470px}
+.venere-cinema .vx-study-hint{font:500 9px/1.5 var(--sans,Arial,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:#bca98b}
+@keyframes vx-caption-in{from{transform:translateY(7px);opacity:.5}to{transform:none;opacity:1}}
+.venere-cinema .vx-coast{padding-top:var(--vc-space)}
+.venere-cinema .vx-portraits{margin-top:0}
+.venere-cinema .vx-poster{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:400px;aspect-ratio:16/8.5;background:#17171c;
+}
+.venere-cinema .vx-poster-image{position:absolute;inset:0;z-index:-2}
+.venere-cinema .vx-poster-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.venere-cinema .vx-poster::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,#10131615 54%,#101316ba 100%)}
+.venere-cinema .vx-poster-copy{
+  position:absolute;bottom:clamp(30px,5vw,76px);left:var(--vc-gutter);
+  color:#fff;max-width:600px;
+}
+.venere-cinema .vx-poster-copy .vc-label{color:#f0ede6;margin-bottom:16px}
+.venere-cinema .vx-poster-copy h2{font-size:clamp(55px,7vw,104px);line-height:.96;color:#fff;text-shadow:0 2px 22px #10131660}
+.venere-cinema .vx-poster-copy h2 em{color:#f0ede6}
+.venere-cinema .vx-detail-intro{padding-top:var(--vc-space)}
+@supports(animation-timeline:view()){
+ @media(min-width:820px) and (prefers-reduced-motion:no-preference){
+  .venere-cinema .vx-drawing-line{stroke-dasharray:1;animation:vx-line linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  .venere-cinema .vx-poster-image img{animation:vx-poster-depth linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  .venere-cinema .vx-poster-copy{animation:vx-poster-title linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+ }
+}
+@keyframes vx-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes vx-poster-depth{from{transform:scale(1.075) translateY(-2%)}to{transform:scale(1.075) translateY(2%)}}
+@keyframes vx-poster-title{from{opacity:.55;transform:translateY(36px)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+ .venere-cinema .vx-study{margin-top:22px}
+ .venere-cinema .vx-pin{width:44px;height:44px;border-width:1px;box-shadow:0 0 0 3px #17171c50;font-size:10px}
+ .venere-cinema .vx-pin[aria-pressed=true]{box-shadow:0 0 0 4px #e5cda638}
+ .venere-cinema .vx-stage-label{font-size:8px;top:10px;left:14px}
+ .venere-cinema .vx-study-controls{padding:0 24px 42px}
+ .venere-cinema .vx-study-tabs button{font-size:9px;letter-spacing:.04em;gap:5px;padding:10px 3px}
+ .venere-cinema .vx-study-tabs button>span{font-size:8px}
+ .venere-cinema .vx-study-caption{grid-template-columns:1fr;gap:10px;padding:24px 0 18px;min-height:158px}
+ .venere-cinema .vx-study-caption h3{font-size:30px}
+ .venere-cinema .vx-study-caption p{font-size:14px}
+ .venere-cinema .vx-poster{aspect-ratio:1.15;min-height:0}
+ .venere-cinema .vx-poster-image img{object-position:38% center}
+ .venere-cinema .vx-poster-copy h2{font-size:clamp(38px,10vw,62px)}
+ .venere-cinema .vx-poster-copy .vc-label{margin-bottom:10px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .venere-cinema .vx-study-caption,.venere-cinema .vx-drawing-line,.venere-cinema .vx-poster-image img,.venere-cinema .vx-poster-copy{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
+}

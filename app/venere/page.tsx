@@ -3,8 +3,10 @@ import Link from "next/link";
 import { asset } from "../lib/assets";
 import VenereTransformation from "../components/VenereTransformation";
 import VenereMotion from "../components/VenereMotion";
+import VenereDesignStudy from "../components/VenereDesignStudy";
 import "./venere.css";
 import "./venere-cinema.css";
+import "./venere-experience.css";
 
 export const metadata: Metadata = {
   title:"Venere — Unica Automobili",
@@ -31,25 +33,28 @@ export default function VenerePage(){
         <h2 id="vc-essence-title">Un’anima italiana.<br/><em>Una nuova libertà.</em></h2>
         <p className="vc-body">Venere nasce dalla Maserati GranTurismo. Ne conserva il carattere del V8 aspirato e ne ripensa le proporzioni, per restituire al piacere di guidare la sua forma più pura.</p>
       </div>
-      <figure className="vc-profile"><img src={asset("/images/V3/web/side.webp")} alt="Profilo laterale completo di Venere" width={2200} height={1228} loading="lazy" decoding="async"/></figure>
     </section>
 
-    <section className="vc-design" id="design" aria-labelledby="vc-design-title">
+    <section className="vx-design" id="design" aria-labelledby="vx-design-title">
       <div className="vc-editorial-copy">
         <p className="vc-label">Design</p>
-        <h2 id="vc-design-title">L’equilibrio delle forme.</h2>
+        <h2 id="vx-design-title">L’equilibrio delle forme.</h2>
         <p className="vc-body">Cofano disteso, abitacolo arretrato, passo accorciato. Dalla prima linea all’ultimo dettaglio, ogni elemento appartiene alla stessa idea.</p>
       </div>
-      <div className="vc-pair vc-pair-portrait">
+      <VenereDesignStudy/>
+    </section>
+
+    <section className="vc-design vx-coast" aria-label="Le prospettive di Venere">
+      <div className="vc-pair vc-pair-portrait vx-portraits">
         <figure data-vc-motion="photo"><Photograph name="coast-front" alt="Il frontale della Venere blu" sizes="(max-width: 760px) 50vw, 36vw"/></figure>
         <figure data-vc-motion="photo"><Photograph name="coast-rear" alt="La coda della Venere blu" sizes="(max-width: 760px) 50vw, 36vw"/></figure>
       </div>
       <div className="vc-detail" id="dettagli">
-        <figure className="vc-wide" data-vc-motion="photo"><Photograph name="coast-wheel" alt="Cerchio e scarichi laterali di Venere blu"/></figure>
-        <div className="vc-editorial-copy">
-          <h2>Nulla di superfluo.</h2>
-          <p className="vc-body">La luce, la materia, lo scarico laterale. La funzione diventa parte del disegno.</p>
-        </div>
+        <figure className="vx-poster">
+          <div className="vx-poster-image"><Photograph name="coast-wheel" alt="Cerchio e scarichi laterali di Venere blu"/></div>
+          <figcaption className="vx-poster-copy"><p className="vc-label">Materia e funzione</p><h2>Nulla di<br/><em>superfluo.</em></h2></figcaption>
+        </figure>
+        <div className="vc-editorial-copy vx-detail-intro"><p className="vc-label">Da vicino</p><h2>La cura del dettaglio.</h2><p className="vc-body">La luce, la materia, lo scarico laterale. La funzione diventa parte del disegno.</p></div>
         <div className="vc-pair vc-pair-square">
           <figure data-vc-motion="photo"><Photograph name="atelier-light" alt="Dettaglio della firma luminosa anteriore della Venere bronzo" sizes="(max-width: 760px) 50vw, 43vw"/></figure>
           <figure data-vc-motion="photo"><Photograph name="atelier-exhaust" alt="Scarichi laterali e fiancata della Venere bronzo" sizes="(max-width: 760px) 50vw, 43vw"/></figure>
