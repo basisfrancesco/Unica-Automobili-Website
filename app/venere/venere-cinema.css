@@ -34,34 +34,37 @@
 .venere-cinema .vc-specs small{display:block;margin-top:12px;font:400 14px/1.4 var(--sans,Arial,sans-serif);letter-spacing:0;color:#57534d}
 .venere-cinema .vc-design{background:var(--vc-bg);padding:var(--vc-space) 0 0}
 .venere-cinema .vc-design-intro{padding-bottom:clamp(30px,4vw,65px)}
-.venere-cinema .vc-film{--vc-top:76px;--vc-screen-height:calc(100svh - var(--vc-top));--vc-step:57svh;position:relative}
-.venere-cinema .vc-track{position:relative;height:calc(var(--vc-screen-height) + var(--vc-steps) * var(--vc-step))}
-.venere-cinema .vc-anchor{position:absolute;top:calc(var(--vc-anchor-step) * var(--vc-step));height:1px;scroll-margin-top:var(--vc-top)}
-.venere-cinema .vc-screen{position:sticky;top:var(--vc-top);height:var(--vc-screen-height);display:grid;grid-template-rows:minmax(0,1fr) 154px;isolation:isolate;background:var(--vc-bg)}
-.venere-cinema .vc-stage{position:relative;min-height:0;overflow:hidden}
-.venere-cinema .vc-layer{position:absolute;inset:0;background:var(--vc-bg)}
-.venere-cinema .vc-composition{display:grid;width:100%;height:100%;min-height:0}
-.venere-cinema .vc-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,1vw,18px);max-width:1300px;margin-inline:auto;padding-inline:var(--vc-gutter)}
-.venere-cinema .vc-photo{min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden}
-.venere-cinema .vc-photo img{width:100%;height:100%;object-fit:contain;display:block}
-.venere-cinema .vc-single{padding-inline:var(--vc-gutter);max-width:1600px;margin-inline:auto}
-.venere-cinema .vc-film-caption{position:relative;width:100%;max-width:1600px;margin-inline:auto;padding:17px var(--vc-gutter) 20px;display:grid;grid-template-columns:minmax(100px,.65fr) minmax(0,2.35fr) auto;gap:clamp(16px,4vw,55px);align-items:start;border-top:1px solid #ffffff24;background:var(--vc-bg)}
-.venere-cinema .vc-index{display:grid;gap:9px;max-width:136px;color:var(--v-gold);font:500 10px/1.4 var(--sans,Arial,sans-serif);letter-spacing:.12em;text-transform:uppercase;padding-top:5px}
-.venere-cinema .vc-progress{height:1px;background:#ffffff30;overflow:hidden}
-.venere-cinema .vc-progress>span{display:block;height:100%;background:var(--v-gold);transform:scaleX(0);transform-origin:left}
-.venere-cinema .vc-film-copy{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(14px,3vw,40px);align-items:baseline;animation:vc-copy .4s ease both}
-.venere-cinema .vc-film-copy h3{font-size:clamp(28px,2.9vw,44px)}
-.venere-cinema .vc-film-copy p,.venere-cinema .vc-linear figcaption>p{font:400 14px/1.7 var(--sans,Arial,sans-serif);color:var(--vc-muted)}
-.venere-cinema .vc-hint{white-space:nowrap;display:flex;align-items:center;gap:12px;font:500 9px/1.4 var(--sans,Arial,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:var(--v-gold)}
-.venere-cinema .vc-hint>span{font-size:18px}
-@keyframes vc-copy{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
-.venere-cinema .vc-linear{display:grid;gap:clamp(34px,6vw,78px);padding-bottom:var(--vc-space)}
-.venere-cinema .vc-linear figure{margin:0}
-.venere-cinema .vc-linear .vc-composition{height:auto;align-items:center}
-.venere-cinema .vc-linear .vc-photo img{height:auto;max-height:78svh}
-.venere-cinema .vc-linear figcaption{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:24px var(--vc-gutter) 0;max-width:1600px;margin-inline:auto}
-.venere-cinema .vc-linear figcaption h3{margin-top:10px}
-.venere-cinema .vc-film[data-enhanced=true] .vc-linear{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:-1px}
+
+/* Continuous physical movement: all photographs and captions remain in document flow.
+   Wide frames alternate with portrait compositions on a common editorial grid. */
+.venere-cinema .vc-scroll-story{display:grid;gap:clamp(54px,7vw,112px);padding-bottom:var(--vc-space)}
+.venere-cinema .vc-scroll-scene{margin:0;min-width:0;scroll-margin-top:100px}
+.venere-cinema .vc-scroll-images{display:grid;gap:clamp(12px,1.8vw,28px);width:100%;max-width:1600px;margin-inline:auto;padding-inline:var(--vc-gutter)}
+.venere-cinema .vc-scroll-photo{position:relative;min-width:0;overflow:hidden;background:var(--vc-bg);isolation:isolate}
+.venere-cinema .vc-scroll-photo img{width:100%;height:100%;display:block;object-fit:contain}
+.venere-cinema .vc-scroll-profile .vc-scroll-images{padding-inline:0;max-width:none}
+.venere-cinema .vc-scroll-profile .vc-scroll-photo{aspect-ratio:2200/1228;max-height:76svh}
+.venere-cinema .vc-scroll-panorama .vc-scroll-photo{aspect-ratio:16/9}
+.venere-cinema .vc-scroll-diptych .vc-scroll-images{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1400px;align-items:start}
+.venere-cinema .vc-scroll-diptych .vc-scroll-photo{aspect-ratio:4/5}
+.venere-cinema .vc-scroll-diptych .vc-scroll-photo:nth-child(2){margin-top:clamp(30px,5vw,76px)}
+.venere-cinema .vc-scroll-detail .vc-scroll-images{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end}
+.venere-cinema .vc-scroll-detail .vc-scroll-photo{aspect-ratio:1}
+.venere-cinema .vc-scroll-detail .vc-scroll-photo:nth-child(2){margin-bottom:clamp(20px,4vw,65px)}
+.venere-cinema .vc-scroll-caption{width:100%;max-width:1600px;margin-inline:auto;display:grid;grid-template-columns:minmax(130px,.65fr) minmax(0,2.35fr);gap:clamp(24px,5vw,80px);padding:clamp(22px,3vw,42px) var(--vc-gutter) 0}
+.venere-cinema .vc-scroll-caption>.vc-label{padding-top:8px}
+.venere-cinema .vc-scroll-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,45px);align-items:baseline;border-top:1px solid #ffffff25;padding-top:18px}
+.venere-cinema .vc-scroll-copy h3{font-size:clamp(29px,3.2vw,48px)}
+.venere-cinema .vc-scroll-copy p{font:400 15px/1.8 var(--sans,Arial,sans-serif);color:var(--vc-muted);max-width:460px}
+/* Optional scroll-driven depth; the content is readable and visible without it. */
+@supports (animation-timeline:view()){
+ @media(min-width:820px) and (prefers-reduced-motion:no-preference){
+  .venere-cinema .vc-scroll-photo img{animation:vc-photo-drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  .venere-cinema .vc-scroll-caption{animation:vc-caption-arrival linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+ }
+}
+@keyframes vc-photo-drift{from{transform:translateY(12px)}to{transform:translateY(-12px)}}
+@keyframes vc-caption-arrival{from{transform:translateY(20px);opacity:.65}to{transform:none;opacity:1}}
 .venere-cinema .vt-section{background:var(--paper,#f0ede6);padding:var(--vc-space) var(--vc-gutter);color:var(--vc-ink)}
 .venere-cinema .vt-intro{max-width:1600px;margin:0 auto 36px;padding:0}
 .venere-cinema .vt-intro h2{font-size:clamp(44px,5.5vw,86px)}
@@ -86,9 +89,8 @@
 @media(max-width:1024px){
  .venere-cinema .vc-heading{grid-template-columns:1fr;gap:15px}
  .venere-cinema .vc-heading>.vc-label{padding:0}
- .venere-cinema .vc-film-copy{grid-template-columns:1fr;gap:8px}
- .venere-cinema .vc-film-copy h3{font-size:30px}
- .venere-cinema .vc-screen{grid-template-rows:minmax(0,1fr) 170px}
+ .venere-cinema .vc-scroll-copy{grid-template-columns:1fr;gap:10px}
+ .venere-cinema .vc-scroll-caption{grid-template-columns:1fr;gap:12px}
 }
 @media(max-width:819px){
  .venere-cinema{--vc-space:68px}
@@ -107,12 +109,17 @@
  .venere-cinema .vc-specs dt{margin-bottom:9px}
  .venere-cinema .vc-specs dd{font-size:39px}
  .venere-cinema .vc-specs small{display:inline-block;margin:0 0 0 12px}
- .venere-cinema .vc-pair{gap:6px;padding-inline:var(--vc-gutter)}
- .venere-cinema .vc-single{padding:0}
- .venere-cinema .vc-linear figcaption{grid-template-columns:1fr;gap:12px;padding-top:18px}
- .venere-cinema .vc-linear figcaption h3{font-size:34px}
+ .venere-cinema .vc-scroll-story{gap:54px}
+ .venere-cinema .vc-scroll-images{padding-inline:var(--vc-gutter);gap:8px}
+ .venere-cinema .vc-scroll-panorama .vc-scroll-images{padding:0}
+ .venere-cinema .vc-scroll-diptych .vc-scroll-photo{aspect-ratio:9/16}
+ .venere-cinema .vc-scroll-diptych .vc-scroll-photo:nth-child(2){margin-top:18px}
+ .venere-cinema .vc-scroll-detail .vc-scroll-images{grid-template-columns:1fr 1fr}
+ .venere-cinema .vc-scroll-detail .vc-scroll-photo:nth-child(2){margin-bottom:0}
+ .venere-cinema .vc-scroll-copy h3{font-size:34px}
+ .venere-cinema .vc-scroll-copy p{font-size:14px}
  .venere-cinema .vc-mechanical-grid{grid-template-columns:1fr}
  .venere-cinema .vc-finale{grid-template-columns:1fr}
  .venere-cinema .vc-finale-copy{padding:45px var(--vc-gutter) 65px}
 }
-@media(prefers-reduced-motion:reduce){.venere-cinema .vc-track{display:none}.venere-cinema .vc-film[data-enhanced=true] .vc-linear{position:static;width:auto;height:auto;overflow:visible;clip-path:none;margin:0;padding-bottom:var(--vc-space)}}
+@media(prefers-reduced-motion:reduce){.venere-cinema .vc-scroll-photo img,.venere-cinema .vc-scroll-caption{animation:none!important;transform:none!important;opacity:1!important}}
