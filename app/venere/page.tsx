@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { asset } from "../lib/assets";
 import VenereTransformation from "../components/VenereTransformation";
+import VenereMotion from "../components/VenereMotion";
 import "./venere.css";
 import "./venere-cinema.css";
 
@@ -17,7 +18,8 @@ function Photograph({name,alt,sizes="100vw",priority=false}:{name:string;alt:str
 
 export default function VenerePage(){
   return <main className="v-story venere-cinema">
-    <section className="vc-hero" aria-labelledby="venere-heading">
+    <VenereMotion/>
+    <section className="vc-hero" data-vc-motion="hero" aria-labelledby="venere-heading">
       <div className="vc-hero-media"><Photograph name="coast" alt="Venere blu, vista a tre quarti anteriore sulla costa" priority/></div>
       <div className="vc-hero-copy"><h1 id="venere-heading">Venere</h1><p>La forma del desiderio.</p></div>
       <a className="vc-hero-discover" href="#essenza">Scopri Venere <span aria-hidden="true">↓</span></a>
@@ -39,18 +41,18 @@ export default function VenerePage(){
         <p className="vc-body">Cofano disteso, abitacolo arretrato, passo accorciato. Dalla prima linea all’ultimo dettaglio, ogni elemento appartiene alla stessa idea.</p>
       </div>
       <div className="vc-pair vc-pair-portrait">
-        <figure><Photograph name="coast-front" alt="Il frontale della Venere blu" sizes="(max-width: 760px) 50vw, 36vw"/></figure>
-        <figure><Photograph name="coast-rear" alt="La coda della Venere blu" sizes="(max-width: 760px) 50vw, 36vw"/></figure>
+        <figure data-vc-motion="photo"><Photograph name="coast-front" alt="Il frontale della Venere blu" sizes="(max-width: 760px) 50vw, 36vw"/></figure>
+        <figure data-vc-motion="photo"><Photograph name="coast-rear" alt="La coda della Venere blu" sizes="(max-width: 760px) 50vw, 36vw"/></figure>
       </div>
       <div className="vc-detail" id="dettagli">
-        <figure className="vc-wide"><Photograph name="coast-wheel" alt="Cerchio e scarichi laterali di Venere blu"/></figure>
+        <figure className="vc-wide" data-vc-motion="photo"><Photograph name="coast-wheel" alt="Cerchio e scarichi laterali di Venere blu"/></figure>
         <div className="vc-editorial-copy">
           <h2>Nulla di superfluo.</h2>
           <p className="vc-body">La luce, la materia, lo scarico laterale. La funzione diventa parte del disegno.</p>
         </div>
         <div className="vc-pair vc-pair-square">
-          <figure><Photograph name="atelier-light" alt="Dettaglio della firma luminosa anteriore della Venere bronzo" sizes="(max-width: 760px) 50vw, 43vw"/></figure>
-          <figure><Photograph name="atelier-exhaust" alt="Scarichi laterali e fiancata della Venere bronzo" sizes="(max-width: 760px) 50vw, 43vw"/></figure>
+          <figure data-vc-motion="photo"><Photograph name="atelier-light" alt="Dettaglio della firma luminosa anteriore della Venere bronzo" sizes="(max-width: 760px) 50vw, 43vw"/></figure>
+          <figure data-vc-motion="photo"><Photograph name="atelier-exhaust" alt="Scarichi laterali e fiancata della Venere bronzo" sizes="(max-width: 760px) 50vw, 43vw"/></figure>
         </div>
       </div>
     </section>
@@ -75,7 +77,7 @@ export default function VenerePage(){
     </section>
 
     <section className="vc-finale" id="configuratore" aria-labelledby="vc-finale-title">
-      <figure className="vc-finale-photo"><Photograph name="atelier-finale" alt="Venere bronzo vista da dietro in officina" sizes="(max-width: 760px) 100vw, 55vw"/></figure>
+      <figure className="vc-finale-photo" data-vc-motion="photo"><Photograph name="atelier-finale" alt="Venere bronzo vista da dietro in officina" sizes="(max-width: 760px) 100vw, 55vw"/></figure>
       <div className="vc-finale-copy">
         <p className="vc-label">Su misura</p>
         <h2 id="vc-finale-title">Una Venere.<br/><em>La tua.</em></h2>

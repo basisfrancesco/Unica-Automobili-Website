@@ -167,3 +167,95 @@
  .venere-cinema .vc-finale-copy .vc-body {margin:20px auto}
 }
 @media(prefers-reduced-motion:reduce){.venere-cinema .vc-editorial-copy {animation:none!important;opacity:1!important;transform:none!important}}
+
+
+/* Kinetic finish: the existing editorial layout remains the source of truth.
+   Native document scrolling, not a slideshow or scroll-jacking. */
+.venere-cinema .vc-hero-media,
+.venere-cinema .vc-wide,
+.venere-cinema .vc-finale-photo {overflow:hidden}
+.venere-cinema .vc-hero-copy h1 {animation:vc-title-in 1.15s cubic-bezier(.16,1,.3,1) both}
+.venere-cinema .vc-hero-copy>p {animation:vc-subtitle-in .9s .18s cubic-bezier(.16,1,.3,1) both}
+@keyframes vc-title-in {from{opacity:0;transform:translateY(25px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes vc-subtitle-in {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.venere-cinema .vc-hero-discover {
+  position:relative;gap:15px;min-height:44px;
+}
+.venere-cinema .vc-hero-discover::before {
+  content:"";width:32px;height:1px;background:currentColor;
+  transform-origin:left;transition:width .5s cubic-bezier(.16,1,.3,1);
+}
+.venere-cinema .vc-hero-discover span,
+.venere-cinema .maison-action span {
+  display:inline-block;transition:transform .45s cubic-bezier(.16,1,.3,1);
+}
+.venere-cinema .vc-hero-discover:is(:hover,:focus-visible)::before {width:52px}
+.venere-cinema .vc-hero-discover:is(:hover,:focus-visible) span {transform:translateY(4px)}
+.venere-cinema .maison-action:is(:hover,:focus-visible) span {transform:translate(4px,-3px)}
+.venere-cinema .vc-specs>div {transition:background .4s ease,color .4s ease}
+.venere-cinema .vc-specs>div:hover {background:#ffffff06;color:#fff}
+.venere-cinema .vc-specs dd {transition:color .4s ease}
+.venere-cinema .vc-specs>div:hover dd {color:var(--v-gold)}
+
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .venere-cinema [data-vc-motion="photo"]>img,
+ .venere-cinema .vc-hero-media img {
+   transform:translate3d(0,0,0) scale(1);
+   transition:transform .65s cubic-bezier(.16,1,.3,1);
+ }
+ .venere-cinema [data-vc-motion="photo"][data-vc-hover="true"]>img {
+   transform:translate3d(var(--vc-pointer-x,0px),var(--vc-pointer-y,0px),0) scale(1.045);
+ }
+ .venere-cinema .vc-hero[data-vc-hover="true"] .vc-hero-media img {
+   transform:translate3d(var(--vc-pointer-x,0px),var(--vc-pointer-y,0px),0) scale(1.025);
+ }
+ .venere-cinema .vc-pair figure:has(img) {isolation:isolate}
+}
+@supports(animation-timeline:view()){
+ @media(min-width:820px) and (prefers-reduced-motion:no-preference){
+  /* The photo and its matte move through the viewport together. The
+     aperture opens as the photograph enters, then stays fully visible. */
+  .venere-cinema .vc-profile,
+  .venere-cinema .vc-wide {
+    animation:vc-aperture linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 90%;
+  }
+  .venere-cinema .vc-pair-portrait figure,
+  .venere-cinema .vc-pair-square figure {
+    animation:vc-print-in linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 75%;
+  }
+  .venere-cinema .vc-pair-portrait figure:nth-child(2),
+  .venere-cinema .vc-pair-square figure:nth-child(2) {
+    animation-range:entry 8% entry 85%;
+  }
+  .venere-cinema .vc-finale-photo {
+    animation:vc-print-in linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 80%;
+  }
+  .venere-cinema .vc-editorial-copy {
+    animation:vc-editorial-in linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 85%;
+  }
+  .venere-cinema .vc-hero-media {
+    animation:vc-hero-depth linear both;
+    animation-timeline:scroll(root block);
+    animation-range:0px 680px;
+  }
+ }
+}
+@keyframes vc-aperture {from{clip-path:inset(0 4%);opacity:.85}to{clip-path:inset(0);opacity:1}}
+@keyframes vc-print-in {from{opacity:.64;transform:translateY(20px);clip-path:inset(3% 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes vc-editorial-in {from{opacity:.55;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes vc-hero-depth {from{transform:translateY(0)}to{transform:translateY(54px) scale(1.02)}}
+@media(prefers-reduced-motion:reduce){
+ .venere-cinema .vc-hero-copy h1,.venere-cinema .vc-hero-copy>p,
+ .venere-cinema .vc-hero-media,.venere-cinema .vc-editorial-copy,
+ .venere-cinema .vc-profile,.venere-cinema .vc-wide,.venere-cinema .vc-pair figure,
+ .venere-cinema .vc-finale-photo {animation:none!important;transform:none!important;opacity:1!important;filter:none!important;clip-path:none!important}
+ .venere-cinema [data-vc-motion] img {transform:none!important;transition:none!important}
+}
