@@ -2,95 +2,131 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { asset } from "../lib/assets";
+import { CONTACT_EMAIL, CITY } from "../lib/site";
+
+const nav = [
+  { href: "/venere/", label: "Venere", index: "01" },
+  { href: "/breadvan/", label: "Breadvan", index: "02" },
+  { href: "/configuratore/", label: "Configuratore", index: "03" },
+  { href: "/atelier/", label: "Atelier", index: "04" },
+  { href: "/chi-siamo/", label: "Chi siamo", index: "05" },
+];
 
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const cleanPath = pathname.replace(/\/$/, "") || "/";
   const isConfigurator = cleanPath === "/configuratore";
+  const pageHasEnquiry = cleanPath === "/" || cleanPath === "/atelier";
   const [menuOpen, setMenuOpen] = useState(false);
-  const [modelsOpen, setModelsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [hidden, setHidden] = useState(false);
+  const progress = useRef<HTMLDivElement>(null);
 
-  const isCurrent = (path: string) => cleanPath === path;
-  const modelCurrent = cleanPath === "/venere" || cleanPath === "/breadvan";
+  const isCurrent = (href: string) => cleanPath === href.replace(/\/$/, "");
 
   useEffect(() => {
-    setMenuOpen(false);
-    setModelsOpen(false);
-    const onScroll = () => {
-      setScrolled(window.scrollY > 42);
+    let last = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      // Tuck the header away while reading downwards; bring it back on any upward intent.
+      if (y < 640 || y < last - 4) setHidden(false);
+      else if (y > last + 4) setHidden(true);
+      last = y;
       const total = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(total > 0 ? (window.scrollY / total) * 100 : 0);
+      if (progress.current) progress.current.style.transform = `scaleX(${total > 0 ? y / total : 0})`;
     };
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && (setMenuOpen(false), setModelsOpen(false));
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKey);
-    onScroll();
+    update();
 
     const revealItems = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-    revealItems.forEach((element, index) => element.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 70}ms`));
+    revealItems.forEach((element, index) => element.style.setProperty("--reveal-delay", `${(index % 3) * 90}ms`));
     const observer = new IntersectionObserver(
-      entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); } }),
-      { threshold: .12, rootMargin: "0px 0px -5% 0px" }
+      entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+      }),
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
     );
     revealItems.forEach(element => observer.observe(element));
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKey);
+      if (frame) cancelAnimationFrame(frame);
       observer.disconnect();
     };
   }, [pathname]);
 
   useEffect(() => {
-    document.body.classList.toggle("menu-locked", menuOpen || modelsOpen);
+    document.body.classList.toggle("menu-locked", menuOpen);
     return () => document.body.classList.remove("menu-locked");
-  }, [menuOpen, modelsOpen]);
+  }, [menuOpen]);
 
   useEffect(() => {
-    const breakpoint = window.matchMedia("(max-width: 1024px)");
-    const closeMenus = () => { setMenuOpen(false); setModelsOpen(false); };
-    breakpoint.addEventListener("change", closeMenus);
-    return () => breakpoint.removeEventListener("change", closeMenus);
+    const breakpoint = window.matchMedia("(min-width: 1101px)");
+    const close = () => { if (breakpoint.matches) setMenuOpen(false); };
+    breakpoint.addEventListener("change", close);
+    return () => breakpoint.removeEventListener("change", close);
   }, []);
 
+  const headerClass = ["site-header", scrolled || menuOpen ? "scrolled" : "", hidden && !menuOpen ? "is-hidden" : ""].filter(Boolean).join(" ");
+
   return <>
-    <div className="page-wipe" key={pathname} aria-hidden="true" />
-    <div className="scroll-progress" style={{ transform: `scaleX(${progress / 100})` }} />
-    <header className={scrolled || menuOpen || modelsOpen ? "site-header scrolled" : "site-header"}>
-      <Link className="brand" href="/" onClick={()=>{setMenuOpen(false);setModelsOpen(false);}} aria-label="Unica Automobili, homepage"><img src={asset("/images/unica-logo.jpeg")} alt="" /><span>UNICA <small>AUTOMOBILI</small></span></Link>
+    <a className="skip-link" href="#contenuto">Vai al contenuto</a>
+    {!isConfigurator && <div className="scroll-progress" ref={progress} style={{ transform: "scaleX(0)" }} aria-hidden="true" />}
+    <header className={headerClass}>
+      <Link className="brand" href="/" onClick={() => setMenuOpen(false)} aria-label="Unica Automobili, homepage">
+        <img src={asset("/images/unica-mark.png")} alt="" width={30} height={39} />
+        <span>UNICA <small>AUTOMOBILI</small></span>
+      </Link>
       <nav className="desktop-nav" aria-label="Navigazione principale">
-        <button className={modelsOpen || modelCurrent ? "models-trigger active" : "models-trigger"} onClick={() => setModelsOpen(!modelsOpen)} aria-expanded={modelsOpen} aria-controls="unica-models-menu">Modelli <i /></button>
-        <Link className={isCurrent("/configuratore") ? "nav-current" : ""} href="/configuratore/">Configura</Link>
-        <Link className={isCurrent("/chi-siamo") ? "nav-current" : ""} href="/chi-siamo/">Chi siamo</Link>
-        <Link className={isCurrent("/atelier") ? "nav-current" : ""} href="/atelier/">Atelier</Link>
-        <Link className="nav-contact" href="/atelier/#contatti" onClick={()=>setModelsOpen(false)}>Parliamone <span>↗</span></Link>
+        {nav.map(item => <Link key={item.href} href={item.href} className={isCurrent(item.href) ? "nav-current" : ""} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</Link>)}
       </nav>
-      <button className={menuOpen ? "menu-button active" : "menu-button"} onClick={() => { setMenuOpen(!menuOpen); setModelsOpen(false); }} aria-expanded={menuOpen} aria-controls="unica-mobile-menu" aria-label={menuOpen ? "Chiudi menu" : "Apri menu"}><span /><span /></button>
+      <div className="header-actions">
+        <Link className="header-cta" href="/atelier/#contatti"><i aria-hidden="true" />Inizia il tuo progetto</Link>
+        <button type="button" className={menuOpen ? "menu-button active" : "menu-button"} onClick={() => setMenuOpen(open => !open)} aria-expanded={menuOpen} aria-controls="unica-menu">
+          {menuOpen ? "Chiudi" : "Menu"}<b aria-hidden="true" />
+        </button>
+      </div>
     </header>
 
-    <div onClick={event => { if ((event.target as Element).closest("a")) setModelsOpen(false); }} className={modelsOpen ? "models-dropdown open" : "models-dropdown"} id="unica-models-menu" aria-hidden={!modelsOpen} inert={!modelsOpen}>
-      <div className="dropdown-label"><span>La collezione</span><p>Due progetti. Una sola idea di automobile.</p></div>
-      <Link className="dropdown-model" href="/venere/">
-        <img className="dropdown-photo" src={asset("/images/V3/web/front-three-quarter.webp")} alt="" />
-        <span>01 · Gran Turismo</span><img className="dropdown-wordmark" src={asset("/images/venere-wordmark.png")} alt="Venere" /><i>Scopri <b>↗</b></i>
-      </Link>
-      <Link className="dropdown-model" href="/breadvan/">
-        <img className="dropdown-photo" src={asset("/images/breadvan-preview.png")} alt="" />
-        <span>02 · In sviluppo</span><img className="dropdown-wordmark" src={asset("/images/breadvan-wordmark.png")} alt="Breadvan" /><i>Scopri <b>↗</b></i>
-      </Link>
-    </div>
-    <button className={modelsOpen ? "menu-backdrop show" : "menu-backdrop"} onClick={() => setModelsOpen(false)} tabIndex={modelsOpen ? 0 : -1} aria-hidden={!modelsOpen} aria-label="Chiudi menu modelli" />
-
-    <div onClick={event => { if ((event.target as Element).closest("a")) setMenuOpen(false); }} className={menuOpen ? "mobile-menu open" : "mobile-menu"} id="unica-mobile-menu" aria-hidden={!menuOpen} inert={!menuOpen}>
-      <div className="mobile-menu-kicker">Unica Automobili · Italia</div>
-      <div className="mobile-links"><Link href="/">Home</Link><Link href="/venere/"><small>01</small><img src={asset("/images/venere-wordmark.png")} alt="Venere" /></Link><Link href="/breadvan/"><small>02</small><img src={asset("/images/breadvan-wordmark.png")} alt="Breadvan" /></Link><Link href="/configuratore/">Configura Venere</Link><Link href="/chi-siamo/">Chi siamo</Link><Link href="/atelier/">Atelier</Link></div>
-      <a className="mobile-contact" href="mailto:unica.automobili@gmail.com">unica.automobili@gmail.com ↗</a>
+    <div className={menuOpen ? "menu-overlay open" : "menu-overlay"} id="unica-menu" aria-hidden={!menuOpen} inert={!menuOpen}
+      onClick={event => { if ((event.target as Element).closest("a")) setMenuOpen(false); }}>
+      <nav aria-label="Menu">
+        <Link href="/" style={{ "--i": 0 } as React.CSSProperties}><small>00</small>Home</Link>
+        {nav.map((item, i) => <Link key={item.href} href={item.href} style={{ "--i": i + 1 } as React.CSSProperties}><small>{item.index}</small>{item.label}</Link>)}
+        <Link href="/atelier/#contatti" style={{ "--i": nav.length + 1 } as React.CSSProperties}><small>06</small><em>Contatti</em></Link>
+      </nav>
+      <div className="menu-overlay-foot"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><span>{CITY}, Italia</span></div>
     </div>
 
-    {children}
-    {!isConfigurator && <footer id="footer-contatti"><div className="footer-top"><div><p className="section-tag light">Unica Automobili · Bergamo</p><h2>Un dialogo<br/> <em>su misura.</em></h2></div><a href="mailto:unica.automobili@gmail.com">unica.automobili@gmail.com <span>↗</span></a></div><div className="ed-footer-index"><span>Esplora Unica</span><nav aria-label="Collegamenti finali"><Link href="/venere/">Venere</Link><Link href="/breadvan/">Breadvan</Link><Link href="/configuratore/">Configura</Link><Link href="/chi-siamo/">Chi siamo</Link><Link href="/atelier/">Atelier</Link></nav></div><div className="footer-bottom"><div className="brand footer-brand"><img src={asset("/images/unica-logo.jpeg")} alt="" /><span>UNICA <small>AUTOMOBILI</small></span></div><p>Carrozzeria contemporanea italiana.</p><p>© {new Date().getFullYear()} Unica Automobili</p></div></footer>}
+    <div id="contenuto">{children}</div>
+
+    {!isConfigurator && <footer className="site-footer">
+      {!pageHasEnquiry && <div className="footer-cta">
+        <h2 className="u-h2" data-reveal>Ogni Unica inizia con <em>una conversazione.</em></h2>
+        <div className="footer-cta-side" data-reveal>
+          <p>Raccontaci come guidi, cosa ami e cosa nessuna automobile di serie è riuscita a darti. Rispondiamo personalmente.</p>
+          <Link className="u-button is-solid" href="/atelier/#contatti">Inizia il tuo progetto <span aria-hidden="true">↗</span></Link>
+        </div>
+      </div>}
+      <div className="footer-grid">
+        <div>
+          <Link className="brand" href="/" aria-label="Unica Automobili, homepage"><img src={asset("/images/unica-mark.png")} alt="" width={30} height={39} /><span>UNICA <small>AUTOMOBILI</small></span></Link>
+          <p className="footer-brand-note" style={{ marginTop: 24 }}>Carrozzeria contemporanea italiana. Automobili irripetibili, costruite attorno a chi le guiderà.</p>
+        </div>
+        <div><h3>Collezione</h3><ul><li><Link href="/venere/">Venere</Link></li><li><Link href="/breadvan/">Breadvan</Link></li><li><Link href="/configuratore/">Configuratore</Link></li></ul></div>
+        <div><h3>Maison</h3><ul><li><Link href="/atelier/">Atelier</Link></li><li><Link href="/chi-siamo/">Chi siamo</Link></li><li><Link href="/atelier/#contatti">Contatti</Link></li></ul></div>
+        <div><h3>Contatti</h3><ul><li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li><li><span style={{ color: "var(--text-dim)" }}>{CITY}, Italia</span></li></ul></div>
+      </div>
+      <span className="footer-wordmark" aria-hidden="true">Unica</span>
+      <div className="footer-legal"><span>© {new Date().getFullYear()} Unica Automobili</span><span>Carrozzeria contemporanea · {CITY}</span><a href="#contenuto">Torna su ↑</a></div>
+    </footer>}
   </>;
 }

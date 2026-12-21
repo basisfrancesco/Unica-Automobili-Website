@@ -9,7 +9,7 @@ import "./venere-cinema.css";
 import "./venere-experience.css";
 
 export const metadata: Metadata = {
-  title:"Venere — Unica Automobili",
+  title:"Venere",
   description:"La reinterpretazione italiana della GranTurismo: proporzioni da barchetta, V8 aspirato e sei rapporti manuali.",
 };
 

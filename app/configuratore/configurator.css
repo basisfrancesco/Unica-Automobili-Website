@@ -6,7 +6,7 @@ body:has(.venere-studio) .scroll-progress { display: none; }
 .venere-studio button { cursor: pointer; }
 .venere-studio :focus-visible { outline: 2px solid #937547; outline-offset: 4px; }
 .studio-header { height: 72px; flex-shrink: 0; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid #2025221a; }
-.studio-header h1 { margin: 0; font: 400 24px Georgia, serif; }
+.studio-header h1 { margin: 0; font: 400 24px var(--serif); }
 .studio-header h1 em { color: #71644f; }
 .studio-back, .studio-edition, .studio-eyebrow { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
 .studio-back { display: flex; align-items: center; gap: 15px; }
@@ -33,15 +33,15 @@ body:has(.venere-studio) .scroll-progress { display: none; }
 .studio-views .render-message { font-size: 8px; }
 .studio-caption { padding: 28px 30px; display: flex; align-items: end; justify-content: space-between; gap: 20px; }
 .studio-caption .studio-eyebrow { color: #70736d; }
-.studio-caption h2 { margin: 10px 0 0; font: 400 clamp(22px, 2.4vw, 37px)/1.1 Georgia, serif; }
+.studio-caption h2 { margin: 10px 0 0; font: 400 clamp(22px, 2.4vw, 37px)/1.1 var(--serif); }
 .studio-caption p { margin: 0; text-align: right; color: #72756f; font-size: 11px; line-height: 1.8; }
 .studio-panel { min-height: 0; min-width: 0; display: flex; flex-direction: column; background: #faf9f6; border-left: 1px solid #2025221a; }
 .studio-panel-heading { flex-shrink: 0; padding: 26px 28px 22px; border-bottom: 1px solid #2025221a; }
 .studio-panel-heading .studio-eyebrow { color: #80725b; }
-.studio-panel-heading h2 { font: 400 27px Georgia, serif; margin: 10px 0 0; }
+.studio-panel-heading h2 { font: 400 27px var(--serif); margin: 10px 0 0; }
 .studio-options { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: #b8ae9c transparent; scrollbar-gutter: stable; padding: 28px 24px; }
 .studio-section { border: 0; padding: 0 0 28px; margin: 0 0 28px; min-width: 0; border-bottom: 1px solid #2025221a; }
-.studio-section legend { padding: 0; font: 400 23px Georgia, serif; }
+.studio-section legend { padding: 0; font: 400 23px var(--serif); }
 .studio-section legend > span { font: 10px Arial, sans-serif; color: #8c816c; margin-right: 14px; vertical-align: middle; }
 .studio-section > p { font-size: 11px; line-height: 1.6; color: #72756f; margin: 12px 0 20px; }
 .studio-swatches { display: grid; gap: 8px; }
@@ -58,7 +58,7 @@ body:has(.venere-studio) .scroll-progress { display: none; }
 .studio-check { margin-left: auto; font-size: 12px; color: #716047; visibility: hidden; }
 .studio-swatches-paint .studio-check { position: absolute; right: 10px; top: 14px; }
 .chosen .studio-check { visibility: visible; }
-.studio-summary h3 { font: 400 24px Georgia, serif; margin-bottom: 22px; }
+.studio-summary h3 { font: 400 24px var(--serif); margin-bottom: 22px; }
 .studio-summary dl { margin: 0; }
 .studio-summary dl > div { display: flex; justify-content: space-between; gap: 12px; margin: 14px 0; font-size: 11px; line-height: 1.5; }
 .studio-summary dt { color: #76786f; }
@@ -127,7 +127,7 @@ body:has(.venere-studio) .scroll-progress { display: none; }
 
 
 /* Atelier: premium material treatment without changing the render pipeline. */
-body:has(.venere-studio) .site-header{background:#10171b}
+body:has(.venere-studio) .site-header{background:var(--black)}
 .venere-studio{background:#eeedeb}
 .venere-studio .studio-header{background:#f4f0e9;border-color:#b1a58f55}
 .venere-studio .studio-header h1,.venere-studio .studio-panel-heading h2,.venere-studio .studio-caption h2,.venere-studio .studio-section legend,.venere-studio .studio-summary h3{font-family:var(--display)}

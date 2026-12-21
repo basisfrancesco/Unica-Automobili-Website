@@ -15,19 +15,19 @@
   overflow:clip;
 }
 .venere-cinema .vc-label {
-  font:500 10px/1.5 var(--sans,Arial,sans-serif);
+  font:500 10px/1.5 var(--sans);
   letter-spacing:.19em;
   text-transform:uppercase;
   color:#806c50;
 }
 .venere-cinema h2 {
-  font:400 clamp(42px,5.2vw,76px)/1.06 var(--display,Georgia,serif);
+  font:400 clamp(42px,5.2vw,76px)/1.06 var(--display);
   letter-spacing:-.042em;
   text-wrap:balance;
 }
 .venere-cinema h2 em {color:#806c50}
 .venere-cinema .vc-body {
-  font:400 16px/1.85 var(--sans,Arial,sans-serif);
+  font:400 16px/1.85 var(--sans);
   color:var(--vc-muted);
   max-width:620px;
   margin:24px auto 0;
@@ -62,13 +62,13 @@
   background:linear-gradient(180deg,#10131690,transparent 48%,transparent 75%,#10131670),linear-gradient(90deg,#10131633,transparent 55%);
 }
 .venere-cinema .vc-hero-copy h1 {
-  font:400 clamp(86px,11vw,168px)/.93 var(--display,Georgia,serif);
+  font:400 clamp(86px,11vw,168px)/.93 var(--display);
   letter-spacing:-.065em;color:#fff;margin:0 0 16px;
 }
-.venere-cinema .vc-hero-copy>p {font:400 25px/1.3 var(--display,Georgia,serif);color:#fff}
+.venere-cinema .vc-hero-copy>p {font:400 25px/1.3 var(--display);color:#fff}
 .venere-cinema .vc-hero-discover {
   display:flex;gap:24px;align-items:center;width:fit-content;
-  color:white;font:500 10px/1.5 var(--sans,Arial,sans-serif);text-transform:uppercase;letter-spacing:.14em;
+  color:white;font:500 10px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.14em;
 }
 .venere-cinema .vc-hero-discover span {font-size:20px}
 .venere-cinema .vc-essence {padding-top:var(--vc-space)}
@@ -113,9 +113,9 @@
 }
 .venere-cinema .vc-specs>div {padding:24px 12px;text-align:center;border-block:1px solid #ffffff25}
 .venere-cinema .vc-specs>div+div {border-left:1px solid #ffffff25}
-.venere-cinema .vc-specs dt {font:500 10px/1.5 var(--sans,Arial,sans-serif);letter-spacing:.15em;text-transform:uppercase;color:var(--v-gold);margin-bottom:13px}
-.venere-cinema .vc-specs dd {margin:0;font:400 clamp(29px,3.8vw,54px)/1.05 var(--display,Georgia,serif);letter-spacing:-.035em}
-.venere-cinema .vc-specs small {display:block;margin-top:12px;font:400 13px/1.4 var(--sans,Arial,sans-serif);letter-spacing:0;color:#c6c1b6}
+.venere-cinema .vc-specs dt {font:500 10px/1.5 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--v-gold);margin-bottom:13px}
+.venere-cinema .vc-specs dd {margin:0;font:400 clamp(29px,3.8vw,54px)/1.05 var(--display);letter-spacing:-.035em}
+.venere-cinema .vc-specs small {display:block;margin-top:12px;font:400 13px/1.4 var(--sans);letter-spacing:0;color:#c6c1b6}
 .venere-cinema .vc-pair-mechanics figure {aspect-ratio:1.55;background:var(--vc-bg)}
 .venere-cinema .vc-pair-mechanics img {object-fit:contain}
 .venere-cinema .vc-finale {
@@ -281,3 +281,16 @@
     margin-bottom:18px;
   }
 }
+
+/* Unica design system harmonisation: bone paper, mono labels, Instrument Serif rhythm. */
+.v-story.venere-cinema{--vc-paper:var(--bone);--vc-ink:var(--ink);--vc-muted:rgba(20,20,20,.66);--vc-bg:var(--black);--v-gold:var(--bronze)}
+.venere-cinema .vc-label{font:500 11px/1.4 var(--mono);letter-spacing:.14em;color:rgba(20,20,20,.56)}
+.venere-cinema :is(.vc-mechanics,.vc-finale,.vx-design,.vc-hero) .vc-label{color:var(--text-dim)}
+.venere-cinema h2{letter-spacing:-.02em;line-height:.98;font-size:clamp(44px,5.8vw,92px)}
+.venere-cinema h2 em{color:var(--bronze-deep)}
+.venere-cinema :is(.vc-mechanics,.vc-finale,.vx-design) h2 em{color:var(--bronze)}
+.venere-cinema .vc-hero-copy>p{font-style:italic;font-size:clamp(24px,2.2vw,32px);opacity:.9}
+.venere-cinema .vc-specs dt{font-family:var(--mono);letter-spacing:.12em}
+.venere-cinema .vc-specs dd{letter-spacing:-.02em}
+.venere-cinema .vc-hero-discover{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.v-story .vt-section{padding-block:clamp(72px,7.8vw,126px)}

@@ -39,7 +39,7 @@
   position:absolute;z-index:3;display:grid;place-items:center;
   width:44px;height:44px;transform:translate(-50%,-50%);
   background:transparent;border:0;color:#f0ede6;border-radius:50%;
-  font:500 9px/1 var(--sans,Arial,sans-serif);
+  font:500 9px/1 var(--sans);
 }
 .venere-cinema .vx-pin>span{
   display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
@@ -77,14 +77,14 @@
 .venere-cinema .vx-popup-content{animation:vx-popup-in .45s cubic-bezier(.16,1,.3,1) both}
 .venere-cinema .vx-popup-kicker{
   display:flex;align-items:center;gap:10px;
-  color:#d5c2a2;font:500 9px/1.5 var(--sans,Arial,sans-serif);text-transform:uppercase;letter-spacing:.13em;
+  color:#d5c2a2;font:500 9px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.13em;
 }
 .venere-cinema .vx-popup-kicker span{border-right:1px solid #d5c2a255;padding-right:10px}
 .venere-cinema .vx-popup h3{
-  font:400 clamp(22px,2.1vw,30px)/1.07 var(--display,Georgia,serif);letter-spacing:-.03em;
+  font:400 clamp(22px,2.1vw,30px)/1.07 var(--display);letter-spacing:-.03em;
   margin:10px 0 9px;
 }
-.venere-cinema .vx-popup-description{font:400 12px/1.6 var(--sans,Arial,sans-serif);color:#d8d2c8}
+.venere-cinema .vx-popup-description{font:400 12px/1.6 var(--sans);color:#d8d2c8}
 .venere-cinema .vx-popup-close{
   position:absolute;right:3px;top:3px;
   width:34px;height:34px;display:grid;place-items:center;
@@ -102,13 +102,13 @@
 .venere-cinema .vx-study-tabs button{
   display:flex;align-items:center;justify-content:center;gap:12px;
   padding:12px 8px;min-height:48px;background:none;border:0;border-bottom:1px solid transparent;
-  color:#c6c1b6;font:500 10px/1.5 var(--sans,Arial,sans-serif);text-transform:uppercase;letter-spacing:.12em;
+  color:#c6c1b6;font:500 10px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.12em;
   transition:color .25s,border-color .25s;
 }
 .venere-cinema .vx-study-tabs button>span{font-size:9px;color:var(--v-gold)}
 .venere-cinema .vx-study-tabs button[aria-expanded=true]{color:white;border-bottom-color:var(--v-gold)}
 .venere-cinema .vx-study-hint{
-  margin-top:12px;text-align:center;font:500 9px/1.5 var(--sans,Arial,sans-serif);
+  margin-top:12px;text-align:center;font:500 9px/1.5 var(--sans);
   letter-spacing:.14em;text-transform:uppercase;color:#bca98b;
 }
 @media(min-width:821px){
