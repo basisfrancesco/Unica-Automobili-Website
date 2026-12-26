@@ -3,6 +3,7 @@ import { asset } from "../lib/assets";
 import { CITY } from "../lib/site";
 import ColourStudio from "./ColourStudio";
 import Enquiry from "./Enquiry";
+import ModelCards from "./ModelCards";
 import { MaskLines, ScrollVar, ScrollWords } from "./Motion";
 
 const photo = (name: string) => asset(`/images/V3/web/${name}.webp`);
@@ -73,18 +74,7 @@ export default function HomeExperience() {
         <div data-reveal><p className="u-kicker">La collezione</p><h2 id="h-collection-title" className="u-h2" style={{ marginTop: 24 }}>Due progetti.<br /><em>Una sola idea.</em></h2></div>
         <p className="u-body" data-reveal>Ogni Unica parte da una meccanica eccezionale e da una storia da raccontare di nuovo.</p>
       </div>
-      <div className="h-models">
-        <Link className="h-model" href="/venere/" data-reveal>
-          <img src={photo("rear-three-quarter")} alt="" loading="lazy" width={2200} height={1228} />
-          <div className="h-model-top"><span>01 · Gran Turismo</span><span>V8 aspirato</span></div>
-          <div className="h-model-bottom"><div><img src={asset("/images/venere-wordmark.png")} alt="Venere" loading="lazy" /><p>Una nuova libertà. Sei rapporti, tre pedali.</p></div><span className="h-model-go" aria-hidden="true">↗</span></div>
-        </Link>
-        <Link className="h-model h-model-breadvan" href="/breadvan/" data-reveal>
-          <img src={asset("/images/breadvan-preview.png")} alt="" loading="lazy" width={1672} height={941} />
-          <div className="h-model-top"><span>02 · In sviluppo</span><span>V12</span></div>
-          <div className="h-model-bottom"><div><img src={asset("/images/breadvan-wordmark.png")} alt="Breadvan" loading="lazy" /><p>Una leggenda ribelle. Un nuovo capitolo.</p></div><span className="h-model-go" aria-hidden="true">↗</span></div>
-        </Link>
-      </div>
+      <ModelCards />
     </section>
 
     <section className="h-method u-light" aria-labelledby="h-method-title">

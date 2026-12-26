@@ -18,7 +18,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   const pathname = usePathname();
   const cleanPath = pathname.replace(/\/$/, "") || "/";
   const isConfigurator = cleanPath === "/configuratore";
-  const pageHasEnquiry = cleanPath === "/" || cleanPath === "/atelier";
+  const pageHasEnquiry = ["/", "/atelier", "/venere", "/breadvan"].includes(cleanPath);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
